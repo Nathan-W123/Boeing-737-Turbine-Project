@@ -36,7 +36,7 @@ dl{margin:0 0 4px;text-align:right}dt{color:var(--soft);font-size:13px}dd{margin
 .name{position:absolute;left:0;top:0;width:0}.name::before{content:"";position:absolute;left:0;bottom:0;height:var(--h);width:1px;background:var(--ink);opacity:.75}
 .name span{position:absolute;bottom:var(--h);left:0;transform:translateX(-50%);padding:2px 7px;background:#1b272ed9;border-radius:3px;font-size:13px;white-space:nowrap}
 #load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(280px,70vw);text-align:center;color:var(--soft)}#load div{height:3px;margin-top:12px;background:#13202899}#bar{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
-.ready #load{display:none}.clip header,.clip .show,.clip .note{display:none}.clip #names{transition:none}
+.ready #load,.flat .power,.flat .show{display:none}.flat #load{color:var(--ink)}.clip header,.clip .show,.clip .note{display:none}.clip #names{transition:none}
 @media (max-width:1200px){.note{left:28px;right:auto;bottom:84px;transform:none;text-align:left;white-space:normal;max-width:19em}}
 @media (max-width:640px){.name span{font-size:11px;padding:1px 5px}header{left:18px;top:16px;right:18px}h1{font-size:19px}.show{left:18px;bottom:calc(10px + env(safe-area-inset-bottom));gap:16px;font-size:14px}.note{display:none}
 .power{left:18px;right:18px;bottom:calc(66px + env(safe-area-inset-bottom));grid-template-columns:1fr;gap:6px}dl{display:flex;justify-content:space-between;text-align:left}dl div dd,dl div:last-child dd{margin:0;font-size:16px}dt{font-size:12px}
@@ -47,11 +47,11 @@ dl{margin:0 0 4px;text-align:right}dt{color:var(--soft);font-size:13px}dd{margin
 <canvas id="stage" aria-label="3D model of a jet engine. Drag to turn it, scroll or pinch to zoom."></canvas>
 <div id="names" aria-hidden="true"></div>
 <header><h1>737-class turbofan engine</h1><p>Drag to turn it. Pull the lever to change power.</p></header>
-<div class="show"><button id="cut" type="button">Cut open</button><button id="air" type="button">Airflow</button><button id="label" type="button">Names</button></div>
+<div class="show"><button id="cut" type="button" aria-pressed="true">Cut open</button><button id="air" type="button" aria-pressed="true">Airflow</button><button id="label" type="button" aria-pressed="false">Names</button></div>
 <p class="note">An animation of the CAD model, 800 times slower than real. <a href="https://github.com/Nathan-W123/Boeing-737-Turbine-Project">See the code and results</a></p>
 <section class="power" aria-label="Engine power">
 <dl><div><dt>Thrust, roughly</dt><dd><span id="thrust">0</span> <small>lbf</small></dd></div><div><dt>Fan shaft</dt><dd><span id="fan">0</span> <small>rpm</small></dd></div><div><dt>Core shaft</dt><dd><span id="core">0</span> <small>rpm</small></dd></div></dl>
-<div class="quad"><input id="lever" type="range" min="0" max="100" value="100" step="1" aria-label="Power lever"><i style="bottom:11px">Off</i><i style="bottom:52px">Idle</i><i style="bottom:289px">Take-off</i></div>
+<div class="quad"><input id="lever" type="range" min="0" max="100" value="100" step="1" aria-label="Power lever" style="--v:1"><i style="bottom:11px">Off</i><i style="bottom:52px">Idle</i><i style="bottom:289px">Take-off</i></div>
 </section>
 <div id="load" role="status">Loading the engine<div><span id="bar"></span></div></div>
 <script type="module" src="app.js"></script>

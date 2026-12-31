@@ -1,12 +1,12 @@
 # 737-class turbofan engine
 
+[![The engine powers up, opens to show the air and fire moving through it, then closes again](pictures/engine_running.webp)](https://nathan-w123.github.io/Boeing-737-Turbine-Project/)
+
+**[Open the live 3D engine](https://nathan-w123.github.io/Boeing-737-Turbine-Project/)** to turn it, cut it open and pull the power lever yourself.
+
 A full-size computer model of a jet engine in the class that powers the Boeing 737, with the code used to size and check it.
 
-This is a concept study, checked by calculation only.
-
-![The finished engine model](pictures/cad_final.png)
-
-![The engine cut in half along its length](pictures/cad_cutaway.png)
+This is a concept study, checked by calculation only. The clip and the live page animate the CAD model, slowed down 800 times. They are not an airflow simulation.
 
 ## Results
 
@@ -60,6 +60,12 @@ This is the best design found, not a proven global minimum. The best search from
 
 Each solver was first checked against a case with a known exact answer, listed in `results/solver_checks.json`.
 
+The finished model has 790 parts and is 2,879 mm long:
+
+![The finished engine model](pictures/cad_final.png)
+
+![The engine cut in half along its length](pictures/cad_cutaway.png)
+
 ## What is in here
 
 | Folder | Contents |
@@ -69,6 +75,16 @@ Each solver was first checked against a case with a known exact answer, listed i
 | `blade_3d_stress` | Working scripts for the 3D blade check. They use local paths and files that are not included, so they are here to read, not run |
 | `results` | Final sizes, results and the history of each phase |
 | `pictures` | Pictures from every phase |
+| `viewer` | The live 3D page. The published copy is on the `gh-pages` branch |
+
+## Run the live page on your computer
+
+```
+cd viewer
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. To change the page, edit `viewer/src/main.js`, then run `npm install` and `npm run build` in the same folder.
 
 ## Limits
 

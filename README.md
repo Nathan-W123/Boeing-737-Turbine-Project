@@ -2,7 +2,7 @@
 
 A full-size computer model of a jet engine in the class that powers the Boeing 737, with the code used to size and check it.
 
-> **Do not build or run this engine.** It is a concept. As drawn, the turbines are not joined to the fan and compressor, and most blade rows have nothing holding them on. Nothing here has been physically tested or certified.
+This is a concept study, checked by calculation only.
 
 ![The finished engine model](pictures/cad_final.png)
 

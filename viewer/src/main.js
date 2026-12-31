@@ -10,6 +10,12 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t *
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state = { lever: 1, fan: 0, core: 0, heat: 0, cut: 1, cutTo: 1, air: 1, airTo: 1, names: false, clip: new URLSearchParams(location.search).has('clip') };
 
+// Without 3D graphics there is nothing to show, so say so instead of loading forever.
+if (!document.createElement('canvas').getContext('webgl2')) {
+  document.body.classList.add('flat'); $('load').textContent = 'This browser has 3D graphics turned off. Try Chrome, Edge or Safari on another device.';
+  throw new Error('WebGL 2 is not available');
+}
+
 // ---- stage
 const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.localClippingEnabled = true;

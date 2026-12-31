@@ -1,0 +1,14 @@
+partdown 3
+part "Combustor inner case" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#958877"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Keeps compressor air off the turning shaft
+  sketch case_section on yz {
+    shell = polygon([[-320.82 mm, 214.93 mm], [-304.82 mm, 210.93 mm], [-275.82 mm, 202.93 mm], [-120 mm, 202.93 mm], [-94 mm, 252.61 mm], [-94 mm, 256.61 mm], [-120 mm, 206.93 mm], [-275.82 mm, 206.93 mm], [-304.82 mm, 214.93 mm], [-320.82 mm, 218.93 mm]])
+    rear_flange = polygon([[-96 mm, 250.61 mm], [-91.5 mm, 250.61 mm], [-91.5 mm, 268.61 mm], [-96 mm, 268.61 mm]])
+  }
+  case = revolve(case_section, axis: x)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

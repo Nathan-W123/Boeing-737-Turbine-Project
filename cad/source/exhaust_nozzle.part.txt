@@ -1,0 +1,17 @@
+partdown 3
+part "Core exhaust nozzle" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#94887a"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Narrowing duct speeds up the core jet
+  sketch nozzle_section on yz {
+    shell = path([584.92 mm, 555.02 mm], spline([[644.92 mm, 547.12 mm], [734.92 mm, 520.79 mm], [824.92 mm, 492.2 mm]]), line([824.92 mm, 494.7 mm]), spline([[734.92 mm, 523.79 mm], [644.92 mm, 550.12 mm], [584.92 mm, 558.02 mm]]))
+    flange = polygon([[584.52 mm, 555.02 mm], [591.92 mm, 555.02 mm], [591.92 mm, 578.02 mm], [584.52 mm, 578.02 mm]])
+  }
+  nozzle = revolve(nozzle_section, axis: x)
+  // Flange bolts
+  sketch bolts_plan on xz(-596.92 mm) { heads = spin(ngon(6, across: 8 mm, center: [570.02 mm, 0]), count: 60) }
+  bolts = extrude(bolts_plan, 5 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

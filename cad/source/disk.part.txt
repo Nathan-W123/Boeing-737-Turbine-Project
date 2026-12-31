@@ -1,0 +1,81 @@
+partdown 3
+part "Turbine disk" {
+  use blade = part("blade.part")
+  material "Inconel 718 forging" (density: 8221 kg/m3, modulus: 180 GPa, yield: 830 MPa)
+  color "#8f979e"
+  made by forge then heat_treat then machine then grind
+  or made by "Powder metal extrusion" then forge then heat_treat then machine, material "Rene 88DT powder nickel" (density: 8300 kg/m3, modulus: 190 GPa, yield: 1000 MPa)
+
+  param bore_r = 60.12 mm in 55..110 mm "Bore radius"
+  param hub_w = 147.21 mm in 40..150 mm "Hub width"
+  param hub_h = 27.93 mm in 15..80 mm "Hub height"
+  param web_t = 11.98 mm in 8..45 mm "Web thickness"
+  param web_taper: ratio = 1.384 in 0..2 "Extra web thickness at the hub"
+  param blend: ratio = 1.462 in 0.4..3 "Blend length, in thickness steps"
+  param rim_blend: ratio = 2.5 in 0.4..5 "Blend length at the rim"
+  param rim_h = 10 mm in 5..25 mm "Rim below the slots"
+  param arm_r = 168 mm in 150..200 mm "Flange arm inside radius"
+  param arm_t = 7 mm in 4..12 mm "Flange arm thickness"
+  param arm_y = 47 mm in 45..90 mm "Flange face from centre"
+  param bolts: count = 40 in 20..60 "Flange bolts"
+  param bolt_d = 10 mm in 6..14 mm "Flange bolt"
+  param slot_gap = 0.08 mm in 0.03..0.2 mm "Root clearance"
+
+  let rim_in = blade.r_rim - blade.root_h - rim_h
+  let bolt_r = arm_r - 7.5 mm
+  // Smooth S-shaped blends join hub, web and rim
+  let hub_top = bore_r + hub_h
+  let rim_low = rim_in
+  let web_in = min(hub_w, web_t * (1 + web_taper))
+  let web_at = formula(r, is: web_in + (web_t - web_in) * (r - hub_top) / (rim_low - hub_top))
+  let len_in = blend * abs(hub_w - web_in) / 2
+  let len_out = rim_blend * abs(blade.rim_w - web_t) / 2
+  let fit_in = min(1, (rim_low - hub_top - 1 mm) / (len_in + len_out))
+  let ease = formula(q, is: q * q * (3 - 2 * q))
+  let low_blend = formula(q, sd, is: [sd * (hub_w + (web_at(hub_top + len_in * fit_in * q) - hub_w) * ease(q)) / 2, hub_top + len_in * fit_in * q])
+  let high_blend = formula(q, sd, is: [sd * (web_at(rim_low - len_out * fit_in * (1 - q)) + (blade.rim_w - web_at(rim_low - len_out * fit_in * (1 - q))) * ease(q)) / 2, rim_low - len_out * fit_in * (1 - q)])
+  // Thick hub carries the hoop stress, thin web saves weight
+  sketch half_section on yz {
+    body = path([hub_w / 2, bore_r], line([hub_w / 2, hub_top]), spline(plot(k, from: 1, to: 7, count: 7, at: low_blend(k / 7, 1))), line(high_blend(0, 1)), spline(plot(k, from: 1, to: 7, count: 7, at: high_blend(k / 7, 1))), line([blade.rim_w / 2, blade.r_rim]), line([-blade.rim_w / 2, blade.r_rim]), line(high_blend(1, -1)), spline(plot(k, from: 1, to: 7, count: 7, at: high_blend(1 - k / 7, -1))), line(low_blend(1, -1)), spline(plot(k, from: 1, to: 7, count: 7, at: low_blend(1 - k / 7, -1))), line([-hub_w / 2, bore_r]))
+  }
+  disk = revolve(half_section, axis: x)
+  // Bolted arms keep bolt holes out of the highly stressed web
+  sketch arm_section on yz {
+    arm = rect(2 * arm_y - 12 mm, arm_t, center: [0, arm_r + arm_t / 2])
+    front_flange = rect(8 mm, arm_t + 18 mm, center: [-arm_y + 4 mm, arm_r - 18 mm + (arm_t + 18 mm) / 2])
+    rear_flange = rect(8 mm, arm_t + 18 mm, center: [arm_y - 4 mm, arm_r - 18 mm + (arm_t + 18 mm) / 2])
+  }
+  arms = revolve(arm_section, axis: x)
+  arm_fillets = fillet(edges(arms.sides, disk.sides, concave), 4 mm)
+  // Hook that traps the rear blade retainer
+  sketch hook_section on yz {
+    foot = rect(10 mm, 5 mm, center: [blade.rim_w / 2 + 3 mm, rim_in + 2 mm])
+    lip = rect(3 mm, 9 mm, center: [blade.rim_w / 2 + 6.5 mm, rim_in + 4 mm])
+  }
+  hook = revolve(hook_section, axis: x)
+
+  // One fir-tree slot for each blade, a hair wider than its root
+  let deep = formula(k, is: blade.r_rim - k * blade.root_h)
+  let half_tree = [[0.5, -0.1001], [0.5, 0.1382], [0.6744, 0.2301], [0.6744, 0.2782], [0.3982, 0.3768], [0.3982, 0.463], [0.5659, 0.5513], [0.5659, 0.5994], [0.2963, 0.6957], [0.2963, 0.7819], [0.464, 0.8702], [0.464, 1.1392]]
+  let tree_round = [0, 2.01 mm, 0.975 mm, 0.975 mm, 1.783 mm, 1.783 mm, 0.975 mm, 0.975 mm, 1.783 mm, 1.783 mm, 0.975 mm, 2.4 mm, 2.4 mm, 0.975 mm, 1.783 mm, 1.783 mm, 0.975 mm, 0.975 mm, 1.783 mm, 1.783 mm, 0.975 mm, 0.975 mm, 2.01 mm, 0]
+  sketch slot_plan on xz {
+    tree = offset(polygon(plot(k, from: 0, to: 23, count: 24, at: [half_tree[min(k, 23 - k)][0] * blade.neck_w * (1 - 2 * floor(k / 12)), deep(half_tree[min(k, 23 - k)][1])]), corner: tree_round), slot_gap)
+    slots = spin(tree, count: blade.blades)
+  }
+  slots = cut(slot_plan)
+
+  frame front_seat = place(origin: [0, -arm_y, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame rear_seat = place(origin: [0, arm_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  front_bolts = hole(front_seat, at: ring(center: [0, 0], d: 2 * bolt_r, count: bolts), d: bolt_d + 0.4 mm, depth: 8 mm)
+  rear_bolts = hole(rear_seat, at: ring(center: [0, 0], d: 2 * bolt_r, count: bolts), d: bolt_d + 0.4 mm, depth: 8 mm)
+
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame blade_seats = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: blade.blades, about: y)
+  frame front_bolt_seats = spin(place(origin: [bolt_r, -arm_y, 0], z: [0, -1, 0], x: [1, 0, 0]), count: bolts, about: y)
+  frame rear_bolt_seats = spin(place(origin: [bolt_r, arm_y, 0], z: [0, 1, 0], x: [1, 0, 0]), count: bolts, about: y)
+  // Places for the airfoil segments
+  frame ring_9 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 9, about: y)
+  frame ring_10 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 10, about: y)
+  frame ring_11 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 11, about: y)
+  frame ring_14 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 14, about: y)
+}

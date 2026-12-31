@@ -1,0 +1,2 @@
+import sys; from esearch import *; from cmaes import refine
+q=sys.argv[1]; d=json.load(open(q)); H,fe=make(json.load(open('hpt_best.json'))['x']); bx,b,h=refine(fe,np.array(d['x']),ELO,EHI,np.zeros(len(EN),bool),int(d['seed']),log=q); J,g,r=engine(bx,H,True); d.update(x=list(map(float,bx)),J=b,fails={k:float(v) for k,v in g.items() if v<-1e-3}); json.dump(d,open(q.replace('.json','_ref.json'),'w')); print('refined',q,b,d['fails'],flush=True)

@@ -1,0 +1,592 @@
+{
+ "source": "Quadratic tets on the drawn blade, linear, spin at 15,183 rpm with and without the gas force, no heat; root flanks on springs that match an elastic flat slice of blade and disk. Root meshes: r3A 91870 tets [2.5, 1.2, 0.55, 0.5, 0.5], r3C 145294 tets [3.0, 0.75, 1.0, 0.6, 0.6]; holes and slots: r3B 206038 tets, 0.15 mm at the holes, 0.18 mm at the slots",
+ "case_used": "the worse of spin alone and spin with gas",
+ "back": [
+  {
+   "span": 0.4,
+   "spin": 214,
+   "spin_gas": 253,
+   "allowed_for_60000": 280,
+   "flights": 88179,
+   "creep": "estimated pass",
+   "yield_factor": 3.4
+  },
+  {
+   "span": 0.469,
+   "spin": 200,
+   "spin_gas": 233,
+   "allowed_for_60000": 270,
+   "flights": 107387,
+   "creep": "estimated pass",
+   "yield_factor": 3.7
+  },
+  {
+   "span": 0.537,
+   "spin": 186,
+   "spin_gas": 218,
+   "allowed_for_60000": 265,
+   "flights": 131193,
+   "creep": "estimated pass",
+   "yield_factor": 3.95
+  },
+  {
+   "span": 0.606,
+   "spin": 173,
+   "spin_gas": 193,
+   "allowed_for_60000": 263,
+   "flights": 219325,
+   "creep": "estimated pass",
+   "yield_factor": 4.46
+  },
+  {
+   "span": 0.674,
+   "spin": 139,
+   "spin_gas": 146,
+   "allowed_for_60000": 266,
+   "flights": 892390,
+   "creep": "estimated pass",
+   "yield_factor": 5.9
+  },
+  {
+   "span": 0.743,
+   "spin": 129,
+   "spin_gas": 122,
+   "allowed_for_60000": 272,
+   "flights": 1916591,
+   "creep": "estimated pass",
+   "yield_factor": 6.68
+  },
+  {
+   "span": 0.811,
+   "spin": 103,
+   "spin_gas": 93,
+   "allowed_for_60000": 282,
+   "flights": 8415588,
+   "creep": "estimated pass",
+   "yield_factor": 8.36
+  },
+  {
+   "span": 0.88,
+   "spin": 78,
+   "spin_gas": 82,
+   "allowed_for_60000": 298,
+   "flights": 9999999,
+   "creep": "estimated pass",
+   "yield_factor": 10.5
+  }
+ ],
+ "hollow": [
+  {
+   "span": 0.573,
+   "spin": 228,
+   "spin_gas": 363,
+   "allowed_for_60000": 264,
+   "flights": 20390,
+   "creep": "FAIL",
+   "yield_factor": 2.37
+  },
+  {
+   "span": 0.65,
+   "spin": 196,
+   "spin_gas": 321,
+   "allowed_for_60000": 264,
+   "flights": 30233,
+   "creep": "FAIL",
+   "yield_factor": 2.68
+  },
+  {
+   "span": 0.727,
+   "spin": 159,
+   "spin_gas": 259,
+   "allowed_for_60000": 270,
+   "flights": 70064,
+   "creep": "estimated pass",
+   "yield_factor": 3.33
+  },
+  {
+   "span": 0.803,
+   "spin": 131,
+   "spin_gas": 192,
+   "allowed_for_60000": 281,
+   "flights": 287746,
+   "creep": "estimated pass",
+   "yield_factor": 4.49
+  },
+  {
+   "span": 0.88,
+   "spin": 88,
+   "spin_gas": 136,
+   "allowed_for_60000": 298,
+   "flights": 2073780,
+   "creep": "estimated pass",
+   "yield_factor": 6.33
+  }
+ ],
+ "trailing_edge_slots": [
+  {
+   "span": 0.28,
+   "spin": 289,
+   "spin_gas": 342,
+   "allowed_for_60000": 310,
+   "flights": 43541,
+   "creep": "FAIL",
+   "yield_factor": 2.52
+  },
+  {
+   "span": 0.36,
+   "spin": 276,
+   "spin_gas": 295,
+   "allowed_for_60000": 288,
+   "flights": 55164,
+   "creep": "FAIL",
+   "yield_factor": 2.92
+  },
+  {
+   "span": 0.44,
+   "spin": 218,
+   "spin_gas": 251,
+   "allowed_for_60000": 274,
+   "flights": 83645,
+   "creep": "estimated pass",
+   "yield_factor": 3.43
+  },
+  {
+   "span": 0.52,
+   "spin": 202,
+   "spin_gas": 227,
+   "allowed_for_60000": 266,
+   "flights": 112248,
+   "creep": "estimated pass",
+   "yield_factor": 3.79
+  },
+  {
+   "span": 0.6,
+   "spin": 169,
+   "spin_gas": 196,
+   "allowed_for_60000": 263,
+   "flights": 204450,
+   "creep": "estimated pass",
+   "yield_factor": 4.39
+  },
+  {
+   "span": 0.68,
+   "spin": 141,
+   "spin_gas": 173,
+   "allowed_for_60000": 266,
+   "flights": 380997,
+   "creep": "estimated pass",
+   "yield_factor": 4.98
+  },
+  {
+   "span": 0.76,
+   "spin": 114,
+   "spin_gas": 141,
+   "allowed_for_60000": 274,
+   "flights": 1217364,
+   "creep": "estimated pass",
+   "yield_factor": 6.11
+  },
+  {
+   "span": 0.84,
+   "spin": 82,
+   "spin_gas": 92,
+   "allowed_for_60000": 288,
+   "flights": 9999999,
+   "creep": "estimated pass",
+   "yield_factor": 9.36
+  },
+  {
+   "span": 0.92,
+   "spin": 45,
+   "spin_gas": 52,
+   "allowed_for_60000": 310,
+   "flights": 9999999,
+   "creep": "estimated pass",
+   "yield_factor": 16.56
+  }
+ ],
+ "tip_holes": [
+  {
+   "span": 1.0,
+   "spin": 22,
+   "spin_gas": 22,
+   "allowed_for_60000": 344,
+   "flights": 9999999,
+   "creep": "estimated pass",
+   "yield_factor": 39.15
+  },
+  {
+   "span": 1.0,
+   "spin": 34,
+   "spin_gas": 49,
+   "allowed_for_60000": 344,
+   "flights": 9999999,
+   "creep": "estimated pass",
+   "yield_factor": 17.58
+  },
+  {
+   "span": 1.0,
+   "spin": 39,
+   "spin_gas": 51,
+   "allowed_for_60000": 344,
+   "flights": 9999999,
+   "creep": "estimated pass",
+   "yield_factor": 16.89
+  }
+ ],
+ "foot_flare": {
+  "worst_of_all_runs_MPa": 448,
+  "by_run": {
+   "r3A": [
+    422,
+    437
+   ],
+   "r3C": [
+    427,
+    448
+   ],
+   "r3B": [
+    477,
+    547
+   ]
+  },
+  "allowed_for_60000": 493,
+  "flights": 75564,
+  "yield_factor": 1.87,
+  "verdict": "estimated pass",
+  "note": "the holes run reads 547 on sliver triangles of about 0.002 mm2 at the edge of the flare; the two runs with a finer foot mesh read 212 to 224 there, so it is not counted",
+  "trailing_edge_end_spot_MPa": {
+   "now": 348,
+   "before": 496
+  }
+ },
+ "shank": {
+  "worst_of_all_runs_MPa": 602,
+  "by_run": {
+   "r3A": [
+    576,
+    546
+   ],
+   "r3C": [
+    602,
+    579
+   ],
+   "r3B": [
+    568,
+    545
+   ]
+  },
+  "yield_factor": 1.39,
+  "yield_factor_needed": 1.25,
+  "temperature_working": "cooling air 22.6 g/s per blade in 26.7 mm2, wetted edge 38.8 mm, Re 62113, inside 2972 W/m2K, outside 300 taken; metal 213 mm2, k 22.0; fin number m 171 /m; share of (hub metal - air) left at 0, 3.4, 5, 7, 9, 11 mm below the hub: [1.0, 0.58, 0.46, 0.35, 0.29, 0.26]",
+  "take_off_C": {
+   "3.4 mm below the hub": 677,
+   "9.0 mm below the hub": 634
+  },
+  "flights": {
+   "3.4 mm below the hub": 210234,
+   "9.0 mm below the hub": 630476
+  },
+  "allowed_for_60000": {
+   "3.4 mm below the hub": 1221,
+   "9.0 mm below the hub": 1500
+  },
+  "verdict": "estimated pass"
+ },
+ "root": {
+  "rounds_spin_and_gas_MPa": {
+   "root round 1": {
+    "r3A": [
+     649,
+     610
+    ],
+    "r3C": [
+     602,
+     574
+    ]
+   },
+   "root round 4": {
+    "r3A": [
+     590,
+     556
+    ],
+    "r3C": [
+     575,
+     539
+    ]
+   },
+   "root round 5": {
+    "r3A": [
+     653,
+     627
+    ],
+    "r3C": [
+     633,
+     619
+    ]
+   },
+   "root round 8": {
+    "r3A": [
+     483,
+     464
+    ],
+    "r3C": [
+     447,
+     439
+    ]
+   },
+   "root round 9": {
+    "r3A": [
+     512,
+     545
+    ],
+    "r3C": [
+     504,
+     535
+    ]
+   }
+  },
+  "worst_round_MPa": 653,
+  "cooling_duct_walls_MPa": 667,
+  "duct_walls_by_run": {
+   "r3A": [
+    634,
+    645
+   ],
+   "r3C": [
+    667,
+    647
+   ],
+   "r3B": [
+    698,
+    681
+   ]
+  },
+  "yield_at_750_C_MPa": 836,
+  "allowed_MPa": 669,
+  "yield_factor_rounds": 1.281,
+  "yield_factor_duct_walls": 1.254,
+  "yield_factor_needed": 1.25,
+  "before": "round above top lobe about 900 to 1,000, duct walls 868",
+  "contact_edges_MPa": {
+   "r3A": [
+    747,
+    797
+   ],
+   "r3C": [
+    694,
+    688
+   ]
+  },
+  "contact_edge_read_as": "squeezing at the edges of the contact faces",
+  "verdict_rounds": "estimated pass",
+  "verdict_duct_walls": "UNSETTLED, right at the limit: 645, 667 and 698 on three meshes (finest duct mesh 667)",
+  "contact_face_ends": {
+   "surface_peak_MPa": {
+    "r3A": [
+     887,
+     916
+    ],
+    "r3C": [
+     848,
+     876
+    ]
+   },
+   "allowed_MPa": 669,
+   "yield_MPa": 836,
+   "where": "outer 0.4 mm of the top contact faces, at the front and rear end faces of the root",
+   "size": "about 0.3 mm3 above the allowed stress, all of it squeezed",
+   "verdict": "FAIL: a little local flattening expected in the first run"
+  }
+ },
+ "disk": {
+  "rim_load_kN": 102.9,
+  "yield_factor": 1.12,
+  "yield_factor_needed": 1.1,
+  "yield_check": "calculation model's own disk check at the drawn rim load (1.1207 at 102.6 kN, 1.1049 at the model's own 110.2 kN); one disk body, slots not cut in it",
+  "burst_factor": 1.61,
+  "burst_factor_needed": 1.0,
+  "posts": {
+   "neck_width_mm": [
+    7.57,
+    8.96,
+    10.23
+   ],
+   "stress_MPa": [
+    164,
+    267,
+    347
+   ],
+   "yield_factor": [
+    5.5,
+    3.4,
+    2.6
+   ],
+   "yield_factor_needed": 1.3
+  },
+  "slot_round_flat_slice_MPa": {
+   "before": [
+    873,
+    909
+   ],
+   "now": [
+    721,
+    724
+   ]
+  },
+  "verdict": "estimated pass on posts, burst and yield; peak at the slot rounds only from the flat slice"
+ },
+ "changes": [
+  "neck rounds in the blade root 2.0, 1.8 and 1.8 mm, slots in the disk to match with the same 0.08 mm gap",
+  "cooling ducts through the root 2.3 mm wide in place of 2.0, and shorter, with the same air area",
+  "airfoil leaned 1.4 mm at the tip toward its back side, whole blade shifted 0.3 mm the other way on its root, so that its own pull offsets part of the gas push",
+  "film holes now upright ovals 0.3 x 1.04 mm with the same air area; nine trailing-edge slots 0.3 x 2.1 mm"
+ ],
+ "blade_mass_g": 99.3,
+ "blade_pull_kN": 71.8,
+ "built_in_test": {
+  "tab": "Blade pull",
+  "result": "FAIL",
+  "factor": 0.693,
+  "before": 0.475,
+  "needed": 1.25,
+  "peak_MPa": 1210,
+  "weakest_at": "front end of a top contact face, at the edge of the face",
+  "load": "pull 72.44 kN and gas force, yield 837 MPa at 750 C",
+  "note": "rough mesh; the faces rest on a rigid support there"
+ },
+ "creep_fails": [
+  {
+   "where": "hollow",
+   "span": 0.573,
+   "peak": 363,
+   "allowed": 264,
+   "flights": 20390
+  },
+  {
+   "where": "hollow",
+   "span": 0.65,
+   "peak": 321,
+   "allowed": 264,
+   "flights": 30233
+  },
+  {
+   "where": "trailing_edge_slots",
+   "span": 0.28,
+   "peak": 342,
+   "allowed": 310,
+   "flights": 43541
+  },
+  {
+   "where": "trailing_edge_slots",
+   "span": 0.36,
+   "peak": 295,
+   "allowed": 288,
+   "flights": 55164
+  }
+ ],
+ "previous_version": {
+  "version": "1798672518-ec2e",
+  "back": {
+   "span": [
+    0.4,
+    0.47,
+    0.54,
+    0.61,
+    0.67,
+    0.74,
+    0.81,
+    0.88
+   ],
+   "spin": [
+    312,
+    269,
+    256,
+    236,
+    190,
+    161,
+    132,
+    96
+   ],
+   "spin_gas": [
+    370,
+    310,
+    295,
+    265,
+    223,
+    188,
+    143,
+    107
+   ]
+  },
+  "hollow": {
+   "span": [
+    0.57,
+    0.65,
+    0.73,
+    0.8,
+    0.88
+   ],
+   "spin": [
+    369,
+    295,
+    256,
+    193,
+    128
+   ],
+   "spin_gas": [
+    370,
+    314,
+    257,
+    196,
+    137
+   ]
+  },
+  "slots": {
+   "span": [
+    0.26,
+    0.34,
+    0.42,
+    0.51,
+    0.59,
+    0.67,
+    0.76,
+    0.84,
+    0.92
+   ],
+   "spin": [
+    325,
+    283,
+    252,
+    214,
+    191,
+    156,
+    122,
+    89,
+    53
+   ],
+   "spin_gas": [
+    404,
+    326,
+    341,
+    273,
+    232,
+    191,
+    148,
+    103,
+    60
+   ]
+  }
+ },
+ "verdicts": {
+  "root_rounds": "estimated pass",
+  "root_duct_walls": "UNSETTLED, right at the limit: 645, 667 and 698 on three meshes (finest duct mesh 667)",
+  "root_contact_face_ends": "FAIL",
+  "foot_flare": "estimated pass",
+  "shank": "estimated pass",
+  "cooling_holes": "FAIL on creep life at hollow 0.573, hollow 0.65",
+  "trailing_edge_slots": "FAIL on creep life at 0.28, 0.36",
+  "disk": "estimated pass on posts, burst and yield; peak at the slot rounds only from the flat slice",
+  "built_in_pull_test": "FAIL"
+ }
+}

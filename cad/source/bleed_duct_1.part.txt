@@ -1,0 +1,10 @@
+partdown 3
+part "Bleed air duct" {
+  material "304 stainless"
+  color "#b7b3a8"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // Hot compressor air for the cabin and anti-ice
+  run = tube(along: [[264.21 mm, -504.19 mm, 152.54 mm], [379.72 mm, -504.19 mm, 219.23 mm], [379.72 mm, -614.19 mm, 219.23 mm], [379.72 mm, -772.92 mm, 219.23 mm]], d: 56 mm, bend: 46 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Booster drum" {
+  material "Ti-6Al-4V"
+  color "#87919a"
+  made by forge then machine then grind
+  or made by print(process: "DMLS") then machine
+  // Turns the three booster rows with the fan
+  sketch drum_section on yz {
+    flange = polygon([[-1213.51 mm, 250.11 mm], [-1205.71 mm, 250.11 mm], [-1205.71 mm, 276.11 mm], [-1213.51 mm, 276.11 mm]])
+    front_wall = polygon([[-1213.51 mm, 270.11 mm], [-1205.71 mm, 270.11 mm], [-1177.71 mm, 303.61 mm], [-1177.71 mm, 308.91 mm], [-1184.71 mm, 308.91 mm]])
+    drum = polygon([[-1181.71 mm, 308.91 mm], [-1132.59 mm, 311.61 mm], [-1054.5 mm, 315.91 mm], [-961.12 mm, 320.46 mm], [-961.12 mm, 315.16 mm], [-1054.5 mm, 310.61 mm], [-1132.59 mm, 306.31 mm], [-1181.71 mm, 303.61 mm]])
+    land_1 = polygon([[-1151.61 mm, 313.46 mm], [-1113.57 mm, 315.56 mm], [-1113.57 mm, 295.86 mm], [-1126.54 mm, 281.14 mm], [-1138.64 mm, 280.48 mm], [-1151.61 mm, 293.76 mm]])
+    land_2 = polygon([[-1072.15 mm, 317.84 mm], [-1036.86 mm, 319.67 mm], [-1036.86 mm, 299.97 mm], [-1049 mm, 285.38 mm], [-1060 mm, 284.81 mm], [-1072.15 mm, 298.14 mm]])
+    land_3 = polygon([[-998.15 mm, 321.56 mm], [-965.21 mm, 323.16 mm], [-965.21 mm, 303.46 mm], [-976.65 mm, 288.91 mm], [-986.71 mm, 288.41 mm], [-998.15 mm, 301.86 mm]])
+  }
+  drum = revolve(drum_section, axis: x)
+  // Bolts to the fan disk
+  sketch bolts_plan on xz(1197.71 mm) { heads = spin(ngon(6, across: 12 mm, center: [262.11 mm, 0]), count: 36) }
+  bolts = extrude(bolts_plan, 8 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

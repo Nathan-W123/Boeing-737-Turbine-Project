@@ -1,0 +1,23 @@
+partdown 3
+part "Front shaft" {
+  use disk = part("disk.part")
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#7f8b94"
+  made by forge then turn then drill then grind
+  or made by forge then turn, material "Ti-6Al-4V", warning "Titanium loses its strength near the hot disk"
+  param tube_t = 11.83 mm in 3..12 mm "Wall"
+  param end_r = 79.89 mm in 55..120 mm "Inside radius at the front"
+  let y0 = -disk.arm_y - 5 mm
+  let r1 = disk.arm_r - 18 mm
+  // Cone that carries the torque forward to the compressor
+  sketch section on yz {
+    flange = rect(10 mm, 25 mm, center: [y0 - 5 mm, r1 + 12.5 mm])
+    cone = polygon([[y0, r1 - 8 mm], [y0, r1 + 2.5 mm], [y0 - 14 mm, r1 + 2.5 mm], [y0 - 70 mm, end_r + tube_t], [y0 - 100 mm, end_r + tube_t], [y0 - 100 mm, end_r], [y0 - 68 mm, end_r], [y0 - 14 mm, r1 - 6 mm]])
+    end_ring = rect(8 mm, 18 mm, center: [y0 - 98 mm, end_r + 9 mm])
+  }
+  shaft = revolve(section, axis: x)
+  frame front = place(origin: [0, y0 - 10 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch bolt_plan on front { holes = spin(circle(d: disk.bolt_d + 0.4 mm, center: [disk.bolt_r, 0]), count: disk.bolts) }
+  bolt_holes = cut(bolt_plan, depth: 10 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Splitter and booster case" {
+  material "7075-T6"
+  color "#b3bcbf"
+  made by machine then coat
+  or made by layup, material "Carbon fiber epoxy" (density: 1600 kg/m3, modulus: 70 GPa, yield: 600 MPa)
+  // Splits the air between the core and the bypass
+  sketch case_section on yz {
+    shell = polygon([[-1207.71 mm, 430.23 mm], [-1186.71 mm, 431.41 mm], [-1147.71 mm, 429.26 mm], [-1068.24 mm, 424.89 mm], [-994.25 mm, 421.19 mm], [-927.92 mm, 417.96 mm], [-927.92 mm, 422.56 mm], [-994.25 mm, 425.79 mm], [-1068.24 mm, 429.49 mm], [-1147.71 mm, 433.86 mm], [-1173.71 mm, 435.29 mm], [-1205.71 mm, 433.73 mm]])
+    fairing = polygon([[-1207.71 mm, 430.23 mm], [-1201.71 mm, 438.73 mm], [-1179.71 mm, 461.03 mm], [-1157.71 mm, 463.53 mm], [-1041.71 mm, 466.83 mm], [-1035.71 mm, 473.53 mm], [-927.92 mm, 474.03 mm], [-927.92 mm, 469.03 mm], [-1032.71 mm, 468.53 mm], [-1038.71 mm, 461.63 mm], [-1157.71 mm, 458.53 mm], [-1179.71 mm, 456.03 mm], [-1199.71 mm, 432.73 mm]])
+    rear_wall = polygon([[-933.92 mm, 418.56 mm], [-927.92 mm, 418.56 mm], [-927.92 mm, 472.03 mm], [-933.92 mm, 472.03 mm]])
+  }
+  case = revolve(case_section, axis: x)
+  // Vents and drains the hollow splitter
+  sketch vent_plan on xz(927.92 mm) { holes = spin(circle(d: 16 mm, center: [114.86 mm, 428.67 mm]), count: 12) }
+  vents = cut(vent_plan, depth: 18 mm, both: true)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

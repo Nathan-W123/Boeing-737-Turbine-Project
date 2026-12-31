@@ -1,0 +1,24 @@
+partdown 3
+part "Rear stub shaft" {
+  use disk = part("disk.part")
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#7f8b94"
+  made by forge then turn then drill then grind
+  or made by forge then turn, material "Ti-6Al-4V", warning "Titanium loses its strength near the hot disk"
+  param tube_t = 7 mm in 4..12 mm "Wall"
+  param journal_r = 100 mm in 80..120 mm "Bearing journal radius"
+  let y0 = disk.arm_y
+  let r1 = disk.arm_r - 18 mm
+  // Short cone to the rear bearing
+  sketch section on yz {
+    flange = rect(10 mm, 25 mm, center: [y0 + 5 mm, r1 + 12.5 mm])
+    cone = polygon([[y0, r1 - 8 mm], [y0, r1 + 2.5 mm], [y0 + 14 mm, r1 + 2.5 mm], [y0 + 44 mm, journal_r], [y0 + 105 mm, journal_r], [y0 + 105 mm, journal_r - tube_t], [y0 + 40 mm, journal_r - tube_t], [y0 + 14 mm, r1 - 6 mm]])
+    shoulder = rect(6 mm, 12 mm, center: [y0 + 68 mm, journal_r])
+    seal_drum = repeat(rect(1.5 mm, 8 mm), at: row(from: [y0 + 88 mm, journal_r + 1 mm], to: [y0 + 100 mm, journal_r + 1 mm], count: 4))
+  }
+  shaft = revolve(section, axis: x)
+  frame back = place(origin: [0, y0 + 10 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch bolt_plan on back { holes = spin(circle(d: disk.bolt_d + 0.4 mm, center: [disk.bolt_r, 0]), count: disk.bolts) }
+  bolt_holes = cut(bolt_plan, depth: 10 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

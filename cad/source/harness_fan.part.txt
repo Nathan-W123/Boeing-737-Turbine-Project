@@ -1,0 +1,10 @@
+partdown 3
+part "Fan case wiring" {
+  material "7075-T6"
+  color "#b5533a"
+  made by machine then coat
+  or made by layup, material "Carbon fiber epoxy" (density: 1600 kg/m3, modulus: 70 GPa, yield: 600 MPa)
+  // Links the engine computer to the core
+  run = tube(along: [[638.88 mm, -1441.89 mm, -536.08 mm], [638.88 mm, -786.92 mm, -536.08 mm]], d: 16 mm, bend: 12 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

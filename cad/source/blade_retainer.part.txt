@@ -1,0 +1,16 @@
+partdown 3
+part "Rear blade retainer" {
+  use blade = part("blade.part")
+  use disk = part("disk.part")
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#b9b3a6"
+  made by forge then turn then "wire EDM"
+  or made by waterjet then turn
+  // Split ring that sits under the disk hook, and stops the blades sliding back
+  let y0 = blade.rim_w / 2 + 0.3 mm
+  sketch section on yz { ring = polygon([[y0, disk.rim_in + 4.8 mm], [y0 + 4.2 mm, disk.rim_in + 4.8 mm], [y0 + 4.2 mm, blade.r_rim], [y0 + 3 mm, blade.r_hub - 9 mm], [y0, blade.r_hub - 9 mm]]) }
+  ring = revolve(section, axis: x)
+  sketch gap_plan on xz { gap = rect(1.5 mm, 60 mm, center: [0, blade.r_rim]) }
+  split_gap = cut(gap_plan)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

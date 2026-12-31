@@ -1,0 +1,27 @@
+partdown 3
+part "Front cooling plate" {
+  use blade = part("blade.part")
+  use disk = part("disk.part")
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#a7b0b5"
+  made by forge then machine then drill
+  or made by print(process: "DMLS") then machine
+  param plate_t = 4.5 mm in 2.5..8 mm "Plate thickness"
+  param air_holes: count = 40 in 20..80 "Cooling air holes"
+  let y_face = -blade.rim_w / 2 - 0.3 mm
+  let r_low = disk.arm_r + disk.arm_t + 1 mm
+  // Holds the blades from the front, and leads cooling air to their roots
+  sketch section on yz {
+    outer = polygon([[y_face, blade.r_hub - 9 mm], [y_face, blade.r_rim - 3 mm], [y_face - 3 mm, blade.r_rim - 10 mm], [y_face - 3 mm, disk.rim_in - 6 mm], [y_face - 9 mm, r_low + 22 mm], [-disk.arm_y, r_low + 4 mm], [-disk.arm_y, disk.arm_r - 18 mm], [-disk.arm_y - 5 mm, disk.arm_r - 18 mm], [-disk.arm_y - 5 mm, r_low + 9 mm], [y_face - 9 mm - plate_t, r_low + 28 mm], [y_face - 3 mm - plate_t, disk.rim_in - 6 mm], [y_face - 3 mm - plate_t, blade.r_rim - 10 mm], [y_face - plate_t * 0.8, blade.r_rim], [y_face - plate_t * 0.8, blade.r_hub - 9 mm]])
+    // Labyrinth seal drum
+    drum = rect(18 mm, 4 mm, center: [y_face - 14 mm, disk.rim_in - 12 mm])
+    teeth = repeat(polygon([[-1.2 mm, 0], [1.2 mm, 0], [0.3 mm, 4 mm], [-0.3 mm, 4 mm]]), at: row(from: [y_face - 21 mm, disk.rim_in - 10.5 mm], to: [y_face - 11 mm, disk.rim_in - 10.5 mm], count: 3))
+  }
+  plate = revolve(section, axis: x)
+  frame front = place(origin: [0, -disk.arm_y - 5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch bolt_plan on front { holes = spin(circle(d: disk.bolt_d + 0.4 mm, center: [disk.bolt_r, 0]), count: disk.bolts) }
+  bolt_holes = cut(bolt_plan)
+  sketch air_plan on front { holes = spin(circle(d: 9 mm, center: [disk.rim_in - 32 mm, 0]), count: air_holes) }
+  air_ports = cut(air_plan, depth: 50 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

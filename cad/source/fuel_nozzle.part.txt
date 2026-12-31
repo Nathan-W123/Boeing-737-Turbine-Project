@@ -1,0 +1,16 @@
+partdown 3
+part "Fuel nozzle" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#cfc9bd"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Stem reaches in from the case, and its tip sits in the dome
+  sketch base_plan on xy(407.67 mm) { pad = rect(34 mm, 26 mm, center: [0, -258.82 mm], corner: 6 mm) }
+  base = extrude(base_plan, 7 mm)
+  leg = tube(along: [[0, -258.82 mm, 413.47 mm], [0, -258.82 mm, 387.47 mm], [0, -279.21 mm, 353.52 mm], [0, -279.21 mm, 322.6 mm]], d: 9 mm, bend: 7 mm)
+  sketch tip_plan on yz { tip = polygon([[-285.21 mm, 322.6 mm], [-285.21 mm, 330.6 mm], [-259.21 mm, 332.6 mm], [-244.21 mm, 339.6 mm], [-241.21 mm, 339.6 mm], [-241.21 mm, 322.6 mm]]) }
+  tip = revolve(tip_plan, axis: x, at: 322.6 mm)
+  sketch nut_plan on xy(414.47 mm) { nut = ngon(6, across: 17 mm, center: [0, -258.82 mm]) }
+  nut = extrude(nut_plan, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

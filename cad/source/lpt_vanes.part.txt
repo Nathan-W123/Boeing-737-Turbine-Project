@@ -1,0 +1,69 @@
+partdown 3
+part "Low-pressure turbine vanes" {
+  material "Rene 77 casting" (density: 7900 kg/m3, modulus: 170 GPa, yield: 690 MPa)
+  color "#c4b498"
+  made by cast then grind
+  or made by cast, material "Titanium aluminide" (density: 4000 kg/m3, modulus: 160 GPa, yield: 400 MPa)
+  param n: count = 60 in 6..240 "Airfoils in the full ring"
+  param m: count = 8 in 1..40 "Airfoils in this segment"
+  param y0 = 0 mm in -2500..1500 mm "Front edge"
+  param chord = 30 mm in 8..300 mm "Axial chord"
+  param rh0 = 200 mm in 50..800 mm "Hub radius, front"
+  param rh1 = 205 mm in 50..800 mm "Hub radius, back"
+  param rt0 = 260 mm in 80..1000 mm "Tip radius, front"
+  param rt1 = 255 mm in 80..1000 mm "Tip radius, back"
+  param in_hub = -50 deg in -80..80 deg "Inlet angle at hub"
+  param out_hub = -30 deg in -80..80 deg "Exit angle at hub"
+  param in_tip = -60 deg in -80..80 deg "Inlet angle at tip"
+  param out_tip = -50 deg in -80..80 deg "Exit angle at tip"
+  param thick: ratio = 0.07 in 0.02..0.3 "Thickness, as a share of chord"
+  param taper: ratio = 1 in 0.4..1.4 "Tip chord as a share of hub chord"
+  param front = 3 mm in 0..120 mm "Band ahead of the airfoil"
+  param back = 3 mm in 0..120 mm "Band behind the airfoil"
+  param cover = 3 mm in 0..160 mm "Outer band behind the airfoil"
+  param band_t = 4 mm in 2..20 mm "Band thickness"
+
+  let ti = formula(v, is: tan(in_hub + (in_tip - in_hub) * v))
+  let to = formula(v, is: tan(out_hub + (out_tip - out_hub) * v))
+  let c = formula(v, is: chord * (1 + (taper - 1) * v))
+  let kx = formula(v, is: 0.45 * c(v) * ti(v))
+  let ex = formula(v, is: kx(v) + 0.55 * c(v) * to(v))
+  let rh = formula(y, is: rh0 + (rh1 - rh0) * (y - y0) / chord)
+  let rt = formula(y, is: rt0 + (rt1 - rt0) * (y - y0) / chord)
+  // Camber line tangent to the flow at both ends, with thickness laid on each side
+  let cx = formula(v, u, is: 2 * u * (1 - u) * kx(v) + u * u * ex(v) - (kx(v) + ex(v)) / 3)
+  let cy = formula(v, u, is: y0 + chord / 2 + c(v) * (0.9 * u * (1 - u) + u * u - 0.5))
+  let dx = formula(v, u, is: 2 * (1 - 2 * u) * kx(v) + 2 * u * ex(v))
+  let dy = formula(v, u, is: c(v) * (0.9 * (1 - 2 * u) + 2 * u))
+  let dl = formula(v, u, is: sqrt(dx(v, u) * dx(v, u) + dy(v, u) * dy(v, u)))
+  let half = formula(v, s, is: chord * thick * (1.25 - 0.5 * v) * (1.3 * s * (1 - s * s) + 0.1 * s))
+  let way = formula(w, is: min(1, max(-1, (w - 1) / 6 - 1)) - 2 * floor(w / 15))
+  let pt = formula(v, u, h, is: [cx(v, u) + h * dy(v, u) / dl(v, u), cy(v, u) - h * dx(v, u) / dl(v, u), rh(cy(v, u) - h * dx(v, u) / dl(v, u)) + v * (rt(cy(v, u) - h * dx(v, u) / dl(v, u)) - rh(cy(v, u) - h * dx(v, u) / dl(v, u)))])
+  let foil = formula(v, is: plot(w, from: 0, to: 15, count: 16, at: pt(v, way(w) * way(w), half(v, way(w)))))
+  // Segment edges slant with the airfoils
+  let slope = ex(0.5) / c(0.5)
+  let mid_y = y0 + chord / 2
+  let rm = (rh0 + rt1) / 2
+  let bx = formula(y, a, r, is: r * tan(min(1, max(-1, slope * (y - mid_y) / rm)) * 1 rad + a))
+  let a0 = -(180 deg / n) + 0.02 deg
+  let a1 = (m - 0.5) * 360 deg / n - 0.02 deg
+  let y_a = y0 - front
+  let y_b = y0 + chord + max(back, cover)
+  let step_y = formula(k, is: y_a + (y_b - y_a) * min(k, 11 - k) / 5)
+  let outline_at = formula(r, is: polygon(plot(k, from: 0, to: 11, count: 12, at: [bx(step_y(k), a0 + (a1 - a0) * floor(k / 6), r), step_y(k)])))
+  let r_low = min(rh0, rh1) * 0.55
+  let r_high = max(rt0, rt1) * 1.15
+  sketch low on xy(r_low) { outline = outline_at(r_low) }
+  sketch high on xy(r_high) { outline = outline_at(r_high) }
+  wedge = loft([low, high])
+  sketch band_plan on yz {
+    inner = polygon([[y0 - front, rh(y0 - front)], [y0 + chord + back, rh(y0 + chord + back)], [y0 + chord + back, rh(y0 + chord + back) - band_t], [y0 - front, rh(y0 - front) - band_t]])
+    outer = polygon([[y0 - front, rt(y0 - front)], [y0 + chord + cover, rt(y0 + chord + cover)], [y0 + chord + cover, rt(y0 + chord + cover) + band_t], [y0 - front, rt(y0 - front) + band_t]])
+  }
+  bands = cut(band_plan, axis: x, outside: true)
+  // First airfoil, then the rest of the segment
+  let dip = band_t * 0.55 / (rt0 - rh0)
+  airfoil = sew([plot(k, from: 0, to: 3, count: 4, at: foil(-dip + ((1 + dip) - (-dip)) * k / 3))])
+  turned = spin(airfoil, count: m, step: 360 deg / n, about: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

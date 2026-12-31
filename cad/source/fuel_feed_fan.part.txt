@@ -1,0 +1,10 @@
+partdown 3
+part "Fuel feed on fan case" {
+  material "304 stainless"
+  color "#c3c7c9"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // From the pump to the core
+  run = tube(along: [[-441.95 mm, -1501.89 mm, -707.27 mm], [-441.95 mm, -786.92 mm, -707.27 mm]], d: 20 mm, bend: 12 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Flange bolt with nut" {
+  material "Inconel 718 bolt" (density: 8190 kg/m3, modulus: 180 GPa, yield: 1030 MPa)
+  color "#d2cdc2"
+  bought
+  designation "M10 hex bolt and nut, Inconel 718"
+  param d = 10 mm in 6..14 mm "Diameter"
+  param stack = 23 mm in 10..40 mm "Clamped thickness"
+  param above = 15 mm in 5..30 mm "Clamped above the disk flange"
+  // Origin at the disk flange's outer face
+  sketch head_plan on xy(above) { head = ngon(6, across: 1.4 * d, turn: 90 deg) }
+  head = extrude(head_plan, 0.6 * d)
+  sketch nut_plan on xy(above - stack) { nut = ngon(6, across: 1.4 * d, turn: 90 deg) }
+  nut = extrude(nut_plan, 0.7 * d, down: true)
+  sketch shank_plan on xy(above + 1 mm) { shank = circle(d: d) }
+  shank = extrude(shank_plan, stack + 0.9 * d + 1 mm, down: true)
+  crown = chamfer(edges(head.end), 0.8 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

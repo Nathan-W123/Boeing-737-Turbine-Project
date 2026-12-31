@@ -1,0 +1,828 @@
+{
+ "what": "Preliminary design model of a CFM56-7B27-class turbofan at take-off, sea level, static. Not a certified or tested engine.",
+ "verdict": "Best design found within this model and these bounds. It is not a proven global minimum.",
+ "hp_turbine": {
+  "checks_passed": 20,
+  "checks": 20,
+  "margins": {
+   "blade yield": 0.3822,
+   "creep life": 0.0002,
+   "nose creep": 0.2756,
+   "metal temp": 1.9665,
+   "disk yield": 0.0045,
+   "burst 120%": 0.5817,
+   "blade neck": 1.6149,
+   "disk post": 1.6376,
+   "lobe shear": 1.7339,
+   "vibration": 0.0195,
+   "tip gap": 0.0,
+   "flare": 0.0088,
+   "mach": 0.0062,
+   "hub reaction": 0.1888,
+   "zweifel": 0.0008,
+   "exit mach": 0.0848,
+   "rim fit": 0.0017,
+   "hole peak": 0.0244,
+   "hole fatigue": 0.0014,
+   "root room": 0.0306
+  },
+  "efficiency_pct": 85.8,
+  "pressure_ratio": 3.8856,
+  "power_MW": 27.0465,
+  "blades": 90,
+  "vanes": 40,
+  "rotor_mass_kg": 93.4,
+  "blade_mass_g": 99,
+  "blade_yield_factor": 1.7277,
+  "blade_creep_life_flights": 60026,
+  "nose_creep_life_flights": 113180,
+  "hottest_metal_C": 903,
+  "hole_peak_yield_factor": 1.2804,
+  "hole_peak_MPa": 671,
+  "hole_fatigue_life_flights_median": 60196,
+  "disk_yield_factor": 1.1049,
+  "burst_factor_at_120pct": 1.5817,
+  "root_neck_factor": 3.3993,
+  "disk_post_factor": 3.4289,
+  "lobe_shear_factor": 3.554,
+  "tip_gap_red_line_mm": 0.25,
+  "vibration_clear_pct": 12.0,
+  "blade_modes_Hz": [
+   2662,
+   7066,
+   4268,
+   11332
+  ],
+  "nearest_vibration_clash": "2F vs 40E"
+ },
+ "engine": {
+  "checks_passed": 34,
+  "checks": 34,
+  "margins": {
+   "thrust": 0.003,
+   "booster pressure": 0.0003,
+   "HPC pressure": 0.0,
+   "diffusion factor": 0.0001,
+   "de Haller": 0.0,
+   "compressor tip Mach": 0.1495,
+   "fan Mach": 0.0505,
+   "compressor reaction": 0.3,
+   "LPT loading": 0.0806,
+   "LPT Mach": 0.1341,
+   "LPT flare": 0.0264,
+   "LPT tip fits": 0.2569,
+   "HPT-LPT duct": 0.0005,
+   "combustor loading": 0.0594,
+   "combustor loss": 0.0902,
+   "burner length": 0.0402,
+   "fan blade stress": 0.0285,
+   "booster blade stress": 1.5313,
+   "HPC blade stress": 0.0795,
+   "LPT blade creep": 0.0,
+   "fan disk": 0.0066,
+   "HPC disk": 0.0004,
+   "LPT disk": 0.0004,
+   "LP shaft": 1.2744,
+   "HP shaft": 8.6095,
+   "LP shaft fits": 0.011,
+   "LP critical speed": 0.0036,
+   "HP critical speed": 0.1877,
+   "length": 0.2852,
+   "core fits": 0.1267,
+   "gooseneck": 0.3397,
+   "chord min": 0.3225,
+   "last blade height": 0.8403,
+   "EGT": 0.0497
+  },
+  "thrust_lbf": 27380,
+  "fuel_per_thrust_lb_per_lbf_h": 0.387,
+  "pressure_ratio": 28.8104,
+  "bypass_ratio": 5.2034,
+  "turbine_entry_C": 1416,
+  "exhaust_gas_C": 903,
+  "efficiencies_pct": {
+   "fan": 89.8,
+   "hp_compressor": 86.2,
+   "hp_turbine": 85.8,
+   "lp_turbine": 88.5
+  },
+  "lp_power_MW": 23.4264,
+  "hp_power_MW": 27.0465,
+  "stages": [
+   {
+    "name": "booster 1",
+    "psi": 0.4718,
+    "phi": 0.75,
+    "DF": 0.4649,
+    "DFs": 0.4673,
+    "dH": 0.7627,
+    "M1t": 0.6285,
+    "eta": 0.9034,
+    "h": 0.1052,
+    "rm": 0.3714,
+    "chord": 0.035,
+    "Nb": 67.0,
+    "Nv": 83.0
+   },
+   {
+    "name": "booster 2",
+    "psi": 0.4718,
+    "phi": 0.72,
+    "DF": 0.4818,
+    "DFs": 0.4833,
+    "dH": 0.7507,
+    "M1t": 0.5958,
+    "eta": 0.9023,
+    "h": 0.0966,
+    "rm": 0.3714,
+    "chord": 0.0322,
+    "Nb": 73.0,
+    "Nv": 91.0
+   },
+   {
+    "name": "booster 3",
+    "psi": 0.4718,
+    "phi": 0.69,
+    "DF": 0.4995,
+    "DFs": 0.5,
+    "dH": 0.738,
+    "M1t": 0.5662,
+    "eta": 0.901,
+    "h": 0.0895,
+    "rm": 0.3714,
+    "chord": 0.0297,
+    "Nb": 79.0,
+    "Nv": 97.0
+   },
+   {
+    "name": "HPC 1",
+    "psi": 0.3509,
+    "phi": 0.4813,
+    "DF": 0.4902,
+    "DFs": 0.4999,
+    "dH": 0.7,
+    "M1t": 1.0631,
+    "eta": 0.9039,
+    "h": 0.0848,
+    "rm": 0.2744,
+    "chord": 0.0406,
+    "Nb": 46.0,
+    "Nv": 57.0
+   },
+   {
+    "name": "HPC 2",
+    "psi": 0.348,
+    "phi": 0.4776,
+    "DF": 0.4892,
+    "DFs": 0.4992,
+    "dH": 0.7002,
+    "M1t": 0.936,
+    "eta": 0.9002,
+    "h": 0.0634,
+    "rm": 0.2696,
+    "chord": 0.0322,
+    "Nb": 57.0,
+    "Nv": 71.0
+   },
+   {
+    "name": "HPC 3",
+    "psi": 0.3451,
+    "phi": 0.4738,
+    "DF": 0.4882,
+    "DFs": 0.4985,
+    "dH": 0.7003,
+    "M1t": 0.8439,
+    "eta": 0.8953,
+    "h": 0.0503,
+    "rm": 0.2648,
+    "chord": 0.0273,
+    "Nb": 66.0,
+    "Nv": 81.0
+   },
+   {
+    "name": "HPC 4",
+    "psi": 0.3422,
+    "phi": 0.4698,
+    "DF": 0.4873,
+    "DFs": 0.4979,
+    "dH": 0.7004,
+    "M1t": 0.7726,
+    "eta": 0.8911,
+    "h": 0.0416,
+    "rm": 0.2601,
+    "chord": 0.0242,
+    "Nb": 73.0,
+    "Nv": 91.0
+   },
+   {
+    "name": "HPC 5",
+    "psi": 0.3394,
+    "phi": 0.4657,
+    "DF": 0.4865,
+    "DFs": 0.4973,
+    "dH": 0.7004,
+    "M1t": 0.715,
+    "eta": 0.8892,
+    "h": 0.0356,
+    "rm": 0.2553,
+    "chord": 0.0226,
+    "Nb": 77.0,
+    "Nv": 95.0
+   },
+   {
+    "name": "HPC 6",
+    "psi": 0.3365,
+    "phi": 0.4614,
+    "DF": 0.4857,
+    "DFs": 0.4969,
+    "dH": 0.7004,
+    "M1t": 0.6668,
+    "eta": 0.8873,
+    "h": 0.0313,
+    "rm": 0.2505,
+    "chord": 0.0216,
+    "Nb": 79.0,
+    "Nv": 97.0
+   },
+   {
+    "name": "HPC 7",
+    "psi": 0.3336,
+    "phi": 0.4569,
+    "DF": 0.485,
+    "DFs": 0.4965,
+    "dH": 0.7004,
+    "M1t": 0.6256,
+    "eta": 0.8856,
+    "h": 0.0281,
+    "rm": 0.2457,
+    "chord": 0.0212,
+    "Nb": 79.0,
+    "Nv": 97.0
+   },
+   {
+    "name": "HPC 8",
+    "psi": 0.3308,
+    "phi": 0.4522,
+    "DF": 0.4844,
+    "DFs": 0.4962,
+    "dH": 0.7002,
+    "M1t": 0.5897,
+    "eta": 0.8839,
+    "h": 0.0257,
+    "rm": 0.2409,
+    "chord": 0.0216,
+    "Nb": 76.0,
+    "Nv": 93.0
+   },
+   {
+    "name": "HPC 9",
+    "psi": 0.3279,
+    "phi": 0.4474,
+    "DF": 0.4839,
+    "DFs": 0.496,
+    "dH": 0.7,
+    "M1t": 0.5579,
+    "eta": 0.8824,
+    "h": 0.0239,
+    "rm": 0.2362,
+    "chord": 0.0226,
+    "Nb": 71.0,
+    "Nv": 87.0
+   },
+   {
+    "name": "LPT 1",
+    "psi": 1.8389,
+    "phi": 1.2077,
+    "eta": 0.8457,
+    "M2": 0.5542,
+    "M3r": 0.6108,
+    "h": 0.0703,
+    "rm": 0.3803,
+    "chord": 0.0353,
+    "Nb": 82.0,
+    "Nv": 69.0
+   },
+   {
+    "name": "LPT 2",
+    "psi": 1.8389,
+    "phi": 1.169,
+    "eta": 0.8667,
+    "M2": 0.605,
+    "M3r": 0.6708,
+    "h": 0.0824,
+    "rm": 0.4086,
+    "chord": 0.027,
+    "Nb": 115.0,
+    "Nv": 95.0
+   },
+   {
+    "name": "LPT 3",
+    "psi": 1.8389,
+    "phi": 1.1354,
+    "eta": 0.8771,
+    "M2": 0.663,
+    "M3r": 0.7401,
+    "h": 0.1029,
+    "rm": 0.4369,
+    "chord": 0.025,
+    "Nb": 131.0,
+    "Nv": 109.0
+   },
+   {
+    "name": "LPT 4",
+    "psi": 1.8389,
+    "phi": 1.1058,
+    "eta": 0.8833,
+    "M2": 0.7311,
+    "M3r": 0.8226,
+    "h": 0.1396,
+    "rm": 0.4652,
+    "chord": 0.027,
+    "Nb": 128.0,
+    "Nv": 107.0
+   }
+  ],
+  "blade_root_stress_MPa": {
+   "fan": {
+    "spin": 241,
+    "gas_bending": 290,
+    "factor": 1.5428
+   },
+   "booster 1": {
+    "spin": 38,
+    "gas_bending": 129,
+    "factor": 4.4914
+   },
+   "booster 2": {
+    "spin": 35,
+    "gas_bending": 142,
+    "factor": 4.1391
+   },
+   "booster 3": {
+    "spin": 33,
+    "gas_bending": 156,
+    "factor": 3.797
+   },
+   "HPC 1": {
+    "spin": 177,
+    "gas_bending": 212,
+    "factor": 1.7064
+   },
+   "HPC 2": {
+    "spin": 130,
+    "gas_bending": 242,
+    "factor": 1.671
+   },
+   "HPC 3": {
+    "spin": 101,
+    "gas_bending": 258,
+    "factor": 1.6193
+   },
+   "HPC 4": {
+    "spin": 153,
+    "gas_bending": 264,
+    "factor": 2.149
+   },
+   "HPC 5": {
+    "spin": 128,
+    "gas_bending": 256,
+    "factor": 2.3054
+   },
+   "HPC 6": {
+    "spin": 111,
+    "gas_bending": 242,
+    "factor": 2.4859
+   },
+   "HPC 7": {
+    "spin": 98,
+    "gas_bending": 223,
+    "factor": 2.7089
+   },
+   "HPC 8": {
+    "spin": 88,
+    "gas_bending": 194,
+    "factor": 3.0533
+   },
+   "HPC 9": {
+    "spin": 80,
+    "gas_bending": 162,
+    "factor": 3.52
+   },
+   "LPT 1": {
+    "spin": 54,
+    "gas_bending": 120,
+    "factor": 1.6118
+   },
+   "LPT 2": {
+    "spin": 68,
+    "gas_bending": 243,
+    "factor": 1.2
+   },
+   "LPT 3": {
+    "spin": 91,
+    "gas_bending": 363,
+    "factor": 1.3323
+   },
+   "LPT 4": {
+    "spin": 131,
+    "gas_bending": 436,
+    "factor": 1.2319
+   }
+  },
+  "disks_2D_recheck": {
+   "fan": {
+    "yield_factor": 2.0495,
+    "burst_factor": 1.6356
+   },
+   "HPC 1": {
+    "yield_factor": 1.096,
+    "burst_factor": 1.1098
+   },
+   "HPC 2": {
+    "yield_factor": 1.138,
+    "burst_factor": 1.1196
+   },
+   "HPC 3": {
+    "yield_factor": 1.178,
+    "burst_factor": 1.1321
+   },
+   "HPC 4": {
+    "yield_factor": 1.1584,
+    "burst_factor": 1.2245
+   },
+   "HPC 5": {
+    "yield_factor": 1.1583,
+    "burst_factor": 1.2294
+   },
+   "HPC 6": {
+    "yield_factor": 1.1642,
+    "burst_factor": 1.2376
+   },
+   "HPC 7": {
+    "yield_factor": 1.1648,
+    "burst_factor": 1.2034
+   },
+   "HPC 8": {
+    "yield_factor": 1.1716,
+    "burst_factor": 1.2076
+   },
+   "HPC 9": {
+    "yield_factor": 1.1674,
+    "burst_factor": 1.2014
+   },
+   "LPT 1": {
+    "yield_factor": 1.2944,
+    "burst_factor": 2.4974
+   },
+   "LPT 2": {
+    "yield_factor": 1.3164,
+    "burst_factor": 2.2604
+   },
+   "LPT 3": {
+    "yield_factor": 1.2749,
+    "burst_factor": 2.1011
+   },
+   "LPT 4": {
+    "yield_factor": 1.2168,
+    "burst_factor": 2.0192
+   }
+  },
+  "lp_shaft_torsion_MPa": 233,
+  "hp_shaft_torsion_MPa": 35,
+  "whirl_rpm": {
+   "lp": [
+    6209,
+    9724,
+    14522
+   ],
+   "hp": [
+    3083,
+    5746,
+    74548
+   ],
+   "ranges_checked": {
+    "lp": [
+     1035,
+     5382.0
+    ],
+    "hp": [
+     8676,
+     15183.0
+    ]
+   },
+   "coupled_with_intershaft_bearing": [
+    {
+     "rpm": 2527,
+     "share_of_motion_in_hp_rotor_pct": 94
+    },
+    {
+     "rpm": 5355,
+     "share_of_motion_in_hp_rotor_pct": 90
+    },
+    {
+     "rpm": 7797,
+     "share_of_motion_in_hp_rotor_pct": 15
+    },
+    {
+     "rpm": 9750,
+     "share_of_motion_in_hp_rotor_pct": 0
+    },
+    {
+     "rpm": 14738,
+     "share_of_motion_in_hp_rotor_pct": 0
+    },
+    {
+     "rpm": 30557,
+     "share_of_motion_in_hp_rotor_pct": 0
+    },
+    {
+     "rpm": 51637,
+     "share_of_motion_in_hp_rotor_pct": 0
+    }
+   ]
+  },
+  "length_fan_to_last_turbine_mm": 1793
+ },
+ "cycle_inputs_changed_after_first_engine_search": [
+  {
+   "name": "fuel flow at take-off, kg/s",
+   "old": 1.284,
+   "new": 1.335,
+   "old_was": "assumption",
+   "source": "recalled as the ICAO emissions databank value; I could not open the databank, so it is unverified"
+  },
+  {
+   "name": "total airflow, kg/s",
+   "old": 355.0,
+   "new": 366.0,
+   "old_was": "assumption",
+   "source": "recalled public figure, unverified"
+  },
+  {
+   "name": "bypass ratio",
+   "old": 5.02,
+   "new": 5.2,
+   "old_was": "follows from airflow",
+   "source": "core flow held at 59 kg/s, an assumption"
+  },
+  {
+   "name": "HP compressor polytropic efficiency",
+   "old": 0.9,
+   "new": 0.886,
+   "old_was": "assumption",
+   "source": "typical value; lowered because the stage-by-stage loss model could not deliver 0.90"
+  }
+ ],
+ "other_model_changes": [
+  "compressor loss model: a flat 0.02 stage-efficiency deduction was removed so that a normal stage gives about 0.90; this is a calibration, not data",
+  "HP turbine disk alloy changed from Inconel 718 to a Rene 88DT class powder alloy, because 718 could not pass",
+  "lower bounds on turbine radius (300 to 280 mm) and rim width (34 to 28 mm) were widened after the search pressed against them",
+  "whirl ranges tightened: LP from 60% to 20% of N1, HP from 75% to 60% of N2"
+ ],
+ "thrust_both_ways": {
+  "original_inputs_lbf": 26548,
+  "original_shortfall_pct": -2.7,
+  "original_compressor_delivery_atm": 27.7854,
+  "rematched_inputs_lbf": 27380,
+  "rematched_vs_public_pct": 0.3,
+  "note": "same geometry both times"
+ },
+ "against_public_figures": [
+  {
+   "item": "take-off thrust, lbf",
+   "public": 27300,
+   "source": "EASA E.004 (12143 daN)",
+   "design": 27380
+  },
+  {
+   "item": "exhaust gas limit, C",
+   "public": 950,
+   "source": "EASA E.004",
+   "design": 903
+  },
+  {
+   "item": "max N1, rpm",
+   "public": 5382,
+   "source": "EASA E.004",
+   "design": "used as given"
+  },
+  {
+   "item": "max N2, rpm",
+   "public": 15183,
+   "source": "EASA E.004",
+   "design": "used as given"
+  },
+  {
+   "item": "stages: booster/HPC/HPT/LPT",
+   "public": "3/9/1/4",
+   "source": "Aircraft Commerce CFM56-7B guide",
+   "design": "3/9/1/4"
+  },
+  {
+   "item": "airflow, kg/s",
+   "public": "about 355",
+   "source": "recalled, unverified",
+   "design": 366
+  },
+  {
+   "item": "bypass ratio",
+   "public": "about 5.1",
+   "source": "recalled, unverified",
+   "design": 5.2
+  },
+  {
+   "item": "take-off pressure ratio",
+   "public": "about 28.8",
+   "source": "recalled, unverified",
+   "design": 28.8
+  },
+  {
+   "item": "take-off fuel flow, kg/s",
+   "public": "about 1.284",
+   "source": "recalled, unverified",
+   "design": 1.335
+  },
+  {
+   "item": "fuel per thrust, lb/lbf/h",
+   "public": "about 0.373, from the two rows above",
+   "source": "derived from an unverified figure",
+   "design": 0.387
+  },
+  {
+   "item": "HP turbine blades",
+   "public": "80",
+   "source": "recalled, unverified",
+   "design": 90
+  }
+ ],
+ "search": {
+  "hp_turbine_runs": [
+   {
+    "run": "hpt_warm1",
+    "start": "warm",
+    "score_first_optimiser": 11.8678,
+    "score_after_polish": 11.8613,
+    "checks_failed": {}
+   },
+   {
+    "run": "hpt_fresh1",
+    "start": "fresh",
+    "score_first_optimiser": 14.9531,
+    "score_after_polish": 14.8213,
+    "checks_failed": {
+     "disk yield": -0.0172861366565481
+    }
+   },
+   {
+    "run": "hpt_fresh1_ref",
+    "start": "fresh",
+    "score_first_optimiser": 14.9531,
+    "score_after_polish": 14.465,
+    "checks_failed": {
+     "disk yield": -0.005771618278546775
+    }
+   },
+   {
+    "run": "hpt_fresh2",
+    "start": "fresh",
+    "score_first_optimiser": 12.186,
+    "score_after_polish": 12.1188,
+    "checks_failed": {}
+   },
+   {
+    "run": "hpt_fresh2_ref",
+    "start": "fresh",
+    "score_first_optimiser": 12.186,
+    "score_after_polish": 11.876,
+    "checks_failed": {}
+   },
+   {
+    "run": "hpt_fresh3",
+    "start": "fresh",
+    "score_first_optimiser": 12.5457,
+    "score_after_polish": 12.3085,
+    "checks_failed": {
+     "disk yield": -0.0035111633396142095
+    }
+   },
+   {
+    "run": "hpt_fresh3_ref",
+    "start": "fresh",
+    "score_first_optimiser": 12.5457,
+    "score_after_polish": 11.961,
+    "checks_failed": {
+     "disk yield": -0.005099517013017141
+    }
+   }
+  ],
+  "engine_runs": [
+   {
+    "run": "eng_warm1",
+    "start": "warm",
+    "score_first_optimiser": 12.0968,
+    "score_after_polish": 12.0798,
+    "checks_failed": {}
+   },
+   {
+    "run": "eng_warm1_ref",
+    "start": "warm",
+    "score_first_optimiser": 12.0968,
+    "score_after_polish": 12.0798,
+    "checks_failed": {}
+   },
+   {
+    "run": "eng_fresh1",
+    "start": "fresh",
+    "score_first_optimiser": 12.2776,
+    "score_after_polish": 12.2025,
+    "checks_failed": {}
+   },
+   {
+    "run": "eng_fresh1_ref",
+    "start": "fresh",
+    "score_first_optimiser": 12.2776,
+    "score_after_polish": 12.1567,
+    "checks_failed": {}
+   },
+   {
+    "run": "eng_fresh2",
+    "start": "fresh",
+    "score_first_optimiser": 12.4042,
+    "score_after_polish": 12.3582,
+    "checks_failed": {
+     "de Haller": -0.0015172676335211133
+    }
+   },
+   {
+    "run": "eng_fresh2_ref",
+    "start": "fresh",
+    "score_first_optimiser": 12.4042,
+    "score_after_polish": 12.2214,
+    "checks_failed": {}
+   },
+   {
+    "run": "eng_fresh3",
+    "start": "fresh",
+    "score_first_optimiser": 12.1837,
+    "score_after_polish": 12.1233,
+    "checks_failed": {}
+   },
+   {
+    "run": "eng_fresh3_ref",
+    "start": "fresh",
+    "score_first_optimiser": 12.1837,
+    "score_after_polish": 12.1189,
+    "checks_failed": {}
+   }
+  ],
+  "hp_turbine_at_bounds": [
+   "swirl",
+   "Nb",
+   "ctap",
+   "tct",
+   "twt",
+   "tbc",
+   "hroot",
+   "rb",
+   "wrim",
+   "zh"
+  ],
+  "engine_at_bounds": [
+   "fan_ht",
+   "fan_c",
+   "phib",
+   "sigb",
+   "hc_ht",
+   "vci",
+   "vce",
+   "Rl",
+   "dlp",
+   "lgap",
+   "khpb"
+  ]
+ },
+ "solver_checks": {
+  "disk_uniform_hoop_max_rel_err_n15..240": [
+   0.008607105670233262,
+   0.0026015105298369257,
+   0.0007196615388205263,
+   0.00018960567688575125,
+   4.868559249349147e-05
+  ],
+  "disk_thermal_hoop_max_abs_err_over_peak": 0.0006433426924545394,
+  "cantilever_freq_rel_err": [
+   2.156342657988475e-06,
+   8.00155591349494e-05
+  ],
+  "torsion_freq_rel_err": 0.0016071457197170957,
+  "rect_Ixx_rel_err": -1.1102230246251565e-16,
+  "centrifugal_integral_rel_err": 4.440892098500626e-16,
+  "critical_speed_rel_err": -1.1982373704366722e-07,
+  "disk_2D_FE_hoop_max_rel_err_n20,40,80": [
+   0.006985694794749531,
+   0.0032876702932285173,
+   0.0013374759401902914
+  ]
+ },
+ "cad_hole_check": "See blade_3d_results.json, which has the final blade."
+}

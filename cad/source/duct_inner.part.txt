@@ -1,0 +1,14 @@
+partdown 3
+part "Inner transition duct" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#a5886a"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Inner wall of the same duct
+  sketch duct_section on yz {
+    wall = polygon([[28 mm, 282.61 mm], [38 mm, 285.61 mm], [103.61 mm, 316.34 mm], [117.61 mm, 323.45 mm], [117.61 mm, 326.05 mm], [103.61 mm, 318.94 mm], [38 mm, 288.21 mm], [28 mm, 285.21 mm]])
+    stiffener = polygon([[95.61 mm, 299.38 mm], [98.61 mm, 299.38 mm], [98.61 mm, 313.38 mm], [95.61 mm, 313.38 mm]])
+  }
+  duct = revolve(duct_section, axis: x)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Gearbox accessory" {
+  material "A356-T6"
+  color "#8f9aa1"
+  bought
+  param x = 0 mm in -1200..1200 mm "Across"
+  param z = 0 mm in -1200..1200 mm "Up"
+  param y = -1560 mm in -2200..0 mm "Mounting face"
+  param d = 120 mm in 40..300 mm "Diameter"
+  param l = 180 mm in 40..400 mm "Length"
+  // Mounting flange, body, end cap and a port
+  sketch flange_plan on xz(-y - 0.3 mm) { disc = circle(d: d * 1.08, center: [x, z]) }
+  flange = extrude(flange_plan, 9 mm, down: true)
+  sketch body_plan on xz(-y - 9 mm) { body = circle(d: d, center: [x, z]) }
+  body = extrude(body_plan, l * 0.62, down: true)
+  sketch cap_plan on xz(-y - 9 mm - l * 0.6) { cap = circle(d: d * 0.72, center: [x, z]) }
+  cap = extrude(cap_plan, l * 0.4, down: true)
+  soft = fillet(edges(cap.end), d * 0.08)
+  sketch port_plan on xz(-y - 9 mm - l * 0.2) { port = circle(d: d * 0.3, center: [x * (1 + 0.42 * d / sqrt(x * x + z * z + 1 mm2)), z * (1 + 0.42 * d / sqrt(x * x + z * z + 1 mm2))]) }
+  port = extrude(port_plan, l * 0.3, down: true)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Oil tank" {
+  material "A356-T6"
+  color "#c6cbc5"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  // Curved tank with a filler neck
+  sketch tank_plan on xz(1445.89 mm) {
+    tank = path([724.02 mm, 384.97 mm], line([869.7 mm, 462.43 mm]), arc([979.6 mm, -102.96 mm], through: [966.9 mm, 187.95 mm]), line([815.51 mm, -85.71 mm]), arc([724.02 mm, 384.97 mm], through: [804.93 mm, 156.46 mm]))
+  }
+  tank = extrude(tank_plan, 250 mm)
+  soft = fillet(edges(tank.start, tank.sides) + edges(tank.end, tank.sides), 18 mm)
+  filler = tube(along: [[846.86 mm, -1565.89 mm, 359.47 mm], [928.97 mm, -1565.89 mm, 433.18 mm]], d: 46 mm)
+  // Straps to the fan case
+  sketch strap_plan on xz(1495.89 mm) {
+    strap = path([709.27 mm, 409.5 mm], line([858.23 mm, 495.5 mm]), arc([981.36 mm, -137.92 mm], through: [972.79 mm, 189.09 mm]), line([811.03 mm, -113.98 mm]), arc([709.27 mm, 409.5 mm], through: [803.95 mm, 156.27 mm]))
+  }
+  strap = extrude(strap_plan, 16 mm)
+  strap_2 = repeat(strap, count: 2, by: [0, -130 mm, 0])
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

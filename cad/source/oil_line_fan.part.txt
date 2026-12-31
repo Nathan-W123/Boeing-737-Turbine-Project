@@ -1,0 +1,10 @@
+partdown 3
+part "Oil line on fan case" {
+  material "304 stainless"
+  color "#c3c7c9"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // From the tank to the core
+  run = tube(along: [[829.43 mm, -1441.89 mm, 87.18 mm], [829.43 mm, -786.92 mm, 87.18 mm]], d: 22 mm, bend: 12 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,195 @@
+{
+ "part": "High-pressure turbine stage, CFM56-7B27 class",
+ "status": "Sizes used for the 3D model. They pass every check in the calculation model. The blade root, lean and cooling holes were changed later in the 3D model: see blade_3d_results.json.",
+ "units": "mm, degrees",
+ "meanings": {
+  "r_hub": "flow-path radius at the blade foot",
+  "r_tip": "radius of the blade tip, cold gap not included",
+  "height_in": "flow height at blade inlet",
+  "height_out": "flow height at blade exit",
+  "angle_in_root_mid_tip": "gas angle into the blade, from axial, seen by the blade",
+  "angle_out_root_mid_tip": "gas angle out of the blade, from axial, leaning the other way",
+  "wall_root": "airfoil wall thickness at the foot",
+  "lean_tangential_tip": "sideways shift of the tip section toward the suction side, linear with height",
+  "lean_axial_tip": "downstream shift of the tip section, linear with height",
+  "cold_tip_gap": "gap to the shroud at rest",
+  "r_neck": "outer radius of the root neck",
+  "r_live_rim": "radius under the root slots, where the solid disk ends",
+  "web": "disk web thickness at the rim end",
+  "web_inner": "disk web thickness at the bore end",
+  "bore_width": "axial width of the disk bore",
+  "bore_height": "radial height of the full-width bore",
+  "blend_length_factor": "bore blend length divided by half the thickness step"
+ },
+ "stage": {
+  "vanes": 40,
+  "y_vane": -41.48,
+  "vane_axial_chord": 34.0,
+  "vane_angle_out": 73.41,
+  "blades": 90,
+  "y_rotor": 0,
+  "r_hub": 288.61,
+  "r_tip": 336.58,
+  "height_in": 38.98,
+  "height_out": 56.97,
+  "axial_chord_root": 24.96,
+  "axial_chord_tip": 17.49,
+  "angle_in_root_mid_tip": [
+   60.35,
+   52.89,
+   42.81
+  ],
+  "angle_out_root_mid_tip": [
+   65.36,
+   65.98,
+   66.63
+  ],
+  "wall_root": 1.88,
+  "wall_tip": 0.8,
+  "thickness_to_chord_root": 0.18,
+  "thickness_to_chord_tip": 0.09,
+  "lean_tangential_tip": 1.49,
+  "lean_axial_tip": 1.94,
+  "cold_tip_gap": 0.6,
+  "blade_wall_note": "wall thickness runs in a straight line from wall_root to wall_tip; trailing edge 1.0 mm thick; ceramic coating on the outside is extra",
+  "ceramic_coating": 0.2,
+  "film_holes": {
+   "diameter": 0.5,
+   "lean_from_skin_normal_deg": 36.93,
+   "lean_note": "leaned along the wall toward the tip going outward; angle to the skin is 90 minus this; no holes on the nose",
+   "turn_note": "turned = the lean direction is swung this many degrees in the plane of the wall, away from the radius, going outward",
+   "radial_spacing": 3.0,
+   "rows": [
+    {
+     "side": "suction (back)",
+     "camber_share": 0.2,
+     "span_from": 0.4,
+     "span_to": 0.88,
+     "turned_deg": 13.52,
+     "turned_toward": "nose",
+     "count": 8
+    },
+    {
+     "side": "pressure (hollow)",
+     "camber_share": 0.7,
+     "span_from": 0.573,
+     "span_to": 0.88,
+     "turned_deg": 24.17,
+     "turned_toward": "trailing edge",
+     "count": 5
+    }
+   ],
+   "expected_peak_MPa": {
+    "back_row": 671,
+    "hollow_row": 664,
+    "includes": "spin at red line, gas load, wall heat stress and a 15 percent allowance"
+   }
+  },
+  "loads": {
+   "gas_force_tangential_N_per_mm": 13.37,
+   "gas_force_axial_N_per_mm": 13.84,
+   "direction": "tangential acts toward the suction side, which is the way the blade moves; axial acts downstream (+Y); both spread evenly along the span at 100 percent speed",
+   "red_line_rpm": 15183,
+   "span_share": [
+    0.0,
+    0.12,
+    0.25,
+    0.38,
+    0.5,
+    0.62,
+    0.75,
+    0.88,
+    1.0
+   ],
+   "metal_temperature_C": [
+    737,
+    770,
+    794,
+    812,
+    821,
+    824,
+    818,
+    806,
+    785
+   ],
+   "nose_temperature_C": [
+    730,
+    762,
+    788,
+    806,
+    818,
+    822,
+    819,
+    808,
+    789
+   ],
+   "local_radial_stress_rule_MPa": {
+    "back_row": {
+     "span": [
+      0.4,
+      0.52,
+      0.64,
+      0.76,
+      0.88
+     ],
+     "stress": [
+      160,
+      129,
+      98,
+      66,
+      33
+     ]
+    },
+    "hollow_row": {
+     "span": [
+      0.57,
+      0.65,
+      0.73,
+      0.8,
+      0.88
+     ],
+     "stress": [
+      150,
+      130,
+      108,
+      83,
+      58
+     ]
+    }
+   },
+   "wall_thermal_stress_MPa": [
+    62,
+    71,
+    75,
+    74,
+    70,
+    64,
+    56,
+    46,
+    36
+   ]
+  },
+  "root": {
+   "r_neck": 274.61,
+   "r_live_rim": 256.43,
+   "height": 18.18,
+   "neck_width": 8.24,
+   "lobes": 3
+  },
+  "disk": {
+   "r_bore": 60.12,
+   "r_rim": 256.43,
+   "bore_width": 147.21,
+   "bore_height": 27.93,
+   "web": 11.98,
+   "web_taper": 1.384,
+   "rim_width": 28.0,
+   "blend_length_factor": 1.462,
+   "rim_blend_length_factor": 2.5,
+   "web_inner": 28.56,
+   "web_note": "web is the thickness at the rim end; it tapers linearly from web_inner at the bore end",
+   "blend_note": "smoothstep blends web-to-bore and web-to-rim; length = factor x |thickness step|/2; keep them smooth, a sharp corner here overstresses the disk",
+   "rim_height": 10.0
+  }
+ }
+}

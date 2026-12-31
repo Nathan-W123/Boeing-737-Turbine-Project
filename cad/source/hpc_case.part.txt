@@ -1,0 +1,25 @@
+partdown 3
+part "Compressor case" {
+  material "Ti-6Al-4V"
+  color "#a4abb0"
+  made by forge then machine then grind
+  or made by print(process: "DMLS") then machine
+  // Split case round the nine stages
+  sketch case_section on yz {
+    shell = polygon([[-792.62 mm, 331.45 mm], [-758.92 mm, 323.63 mm], [-630.86 mm, 295.47 mm], [-533.78 mm, 277.99 mm], [-447.79 mm, 264.46 mm], [-364.39 mm, 252.74 mm], [-321.22 mm, 246.92 mm], [-321.22 mm, 251.82 mm], [-364.39 mm, 257.64 mm], [-447.79 mm, 269.36 mm], [-533.78 mm, 282.89 mm], [-630.86 mm, 300.37 mm], [-758.92 mm, 328.53 mm], [-792.62 mm, 336.35 mm]])
+    front_flange = polygon([[-792.62 mm, 331.85 mm], [-784.92 mm, 331.85 mm], [-784.92 mm, 357.85 mm], [-792.62 mm, 357.85 mm]])
+    rear_flange = polygon([[-329.22 mm, 248.6 mm], [-321.22 mm, 248.6 mm], [-321.22 mm, 273.32 mm], [-329.22 mm, 273.32 mm]])
+    rib_0 = polygon([[-550.6 mm, 283.92 mm], [-546.6 mm, 283.92 mm], [-546.6 mm, 293.92 mm], [-550.6 mm, 293.92 mm]])
+    rib_1 = polygon([[-463.57 mm, 269.95 mm], [-459.57 mm, 269.95 mm], [-459.57 mm, 279.95 mm], [-463.57 mm, 279.95 mm]])
+    rib_2 = polygon([[-380.1 mm, 257.99 mm], [-376.1 mm, 257.99 mm], [-376.1 mm, 267.99 mm], [-380.1 mm, 267.99 mm]])
+    bleed_ring = polygon([[-522.19 mm, 277.86 mm], [-486.19 mm, 272.11 mm], [-486.19 mm, 303.58 mm], [-522.19 mm, 303.58 mm]])
+  }
+  case = revolve(case_section, axis: x)
+  // Front flange bolts
+  sketch front_bolts_plan on xz(779.92 mm) { heads = spin(ngon(6, across: 8 mm, center: [349.85 mm, 0]), count: 48) }
+  front_bolts = extrude(front_bolts_plan, 5 mm)
+  // Rear flange bolts
+  sketch rear_bolts_plan on xz(329.22 mm) { heads = spin(ngon(6, across: 8 mm, center: [265.32 mm, 0]), count: 48) }
+  rear_bolts = extrude(rear_bolts_plan, 5 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

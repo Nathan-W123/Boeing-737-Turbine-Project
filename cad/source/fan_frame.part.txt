@@ -1,0 +1,27 @@
+partdown 3
+part "Fan frame" {
+  material "7075-T6"
+  color "#9ea8a8"
+  made by machine then coat
+  or made by layup, material "Carbon fiber epoxy" (density: 1600 kg/m3, modulus: 70 GPa, yield: 600 MPa)
+  // S-shaped duct from the booster down to the compressor
+  sketch walls_section on yz {
+    inner_wall = path([-924.92 mm, 320.43 mm], spline([[-891.92 mm, 304.55 mm], [-858.92 mm, 269.61 mm], [-825.92 mm, 234.68 mm], [-792.92 mm, 218.8 mm]]), line([-792.92 mm, 223.8 mm]), spline([[-825.92 mm, 239.68 mm], [-858.92 mm, 274.61 mm], [-891.92 mm, 309.55 mm], [-924.92 mm, 325.43 mm]]))
+    outer_wall = path([-924.92 mm, 413.41 mm], spline([[-891.92 mm, 400.07 mm], [-858.92 mm, 370.73 mm], [-825.92 mm, 341.39 mm], [-792.92 mm, 328.05 mm]]), line([-792.92 mm, 333.05 mm]), spline([[-825.92 mm, 346.39 mm], [-858.92 mm, 375.73 mm], [-891.92 mm, 405.07 mm], [-924.92 mm, 418.41 mm]]))
+    bypass_wall = polygon([[-924.92 mm, 469.03 mm], [-776.92 mm, 471.03 mm], [-776.92 mm, 476.03 mm], [-924.92 mm, 474.03 mm]])
+    front_wall = polygon([[-924.92 mm, 415.41 mm], [-918.92 mm, 415.41 mm], [-918.92 mm, 472.03 mm], [-924.92 mm, 472.03 mm]])
+    rear_wall = polygon([[-798.92 mm, 329.85 mm], [-792.92 mm, 329.85 mm], [-792.92 mm, 473.03 mm], [-798.92 mm, 473.03 mm]])
+    front_cone = polygon([[-920.92 mm, 322.43 mm], [-920.92 mm, 309.43 mm], [-1117 mm, 117.91 mm], [-1167 mm, 117.91 mm], [-1167 mm, 110.91 mm], [-1112 mm, 110.91 mm], [-912.92 mm, 301.43 mm], [-912.92 mm, 322.43 mm]])
+    second_cone = polygon([[-894.92 mm, 309.07 mm], [-910.96 mm, 99.91 mm], [-942.96 mm, 99.91 mm], [-942.96 mm, 92.91 mm], [-902.96 mm, 92.91 mm], [-886.92 mm, 302.01 mm]])
+    rear_cone = polygon([[-858.8 mm, 271.47 mm], [-806.8 mm, 121.91 mm], [-842.8 mm, 121.91 mm], [-842.8 mm, 114.91 mm], [-796.8 mm, 114.91 mm], [-796.8 mm, 121.91 mm], [-848.8 mm, 260.01 mm]])
+  }
+  walls = revolve(walls_section, axis: x)
+  // Twelve struts tie the core to the fan case
+  sketch struts_plan on xy(253.2 mm) { lens = path([0, -911.72 mm], spline([[15 mm, -877.4 mm], [10.8 mm, -843.08 mm], [0, -806.12 mm]]), spline([[-10.8 mm, -843.08 mm], [-15 mm, -877.4 mm], [0, -911.72 mm]])) }
+  struts = extrude(struts_plan, 523.2 mm)
+  struts_ring = spin(struts, count: 12, about: y)
+  // Vents and drains the hollow frame, and lets pipes through
+  sketch vent_plan on xz(792.92 mm) { holes = spin(circle(d: 34 mm, center: [103.77 mm, 387.28 mm]), count: 12) }
+  vents = cut(vent_plan, depth: 18 mm, both: true)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

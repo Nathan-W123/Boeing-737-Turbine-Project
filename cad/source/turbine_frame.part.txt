@@ -1,0 +1,25 @@
+partdown 3
+part "Turbine rear frame" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#9b8f7e"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Carries the rear bearing and the rear mount
+  sketch rings_section on yz {
+    outer_ring = polygon([[452.42 mm, 555.02 mm], [584.12 mm, 555.02 mm], [584.12 mm, 561.02 mm], [452.42 mm, 561.02 mm]])
+    front_flange = polygon([[452.42 mm, 555.02 mm], [460.12 mm, 555.02 mm], [460.12 mm, 582.02 mm], [452.42 mm, 582.02 mm]])
+    rear_flange = polygon([[576.12 mm, 555.02 mm], [584.12 mm, 555.02 mm], [584.12 mm, 578.02 mm], [576.12 mm, 578.02 mm]])
+    inner_ring = polygon([[458.12 mm, 391.92 mm], [580.12 mm, 391.92 mm], [580.12 mm, 397.92 mm], [458.12 mm, 397.92 mm]])
+    bearing_cone = polygon([[494.12 mm, 393.92 mm], [491.92 mm, 95.91 mm], [459.92 mm, 95.91 mm], [459.92 mm, 88.91 mm], [501.92 mm, 88.91 mm], [501.92 mm, 97.91 mm], [506.12 mm, 393.92 mm]])
+  }
+  rings = revolve(rings_section, axis: x)
+  // Struts cross the hot exhaust
+  sketch struts_plan on xy(394.92 mm) { lens = path([0, 472.12 mm], spline([[8.5 mm, 502.02 mm], [6.12 mm, 531.92 mm], [0, 564.12 mm]]), spline([[-6.12 mm, 531.92 mm], [-8.5 mm, 502.02 mm], [0, 472.12 mm]])) }
+  struts = extrude(struts_plan, 162.1 mm)
+  struts_ring = spin(struts, count: 14, about: y)
+  // Rear mount lugs
+  sketch lug_plan on yz { lug = polygon([[500.12 mm, 558.02 mm], [545.12 mm, 558.02 mm], [533.12 mm, 610.02 mm], [512.12 mm, 610.02 mm]], corner: 6 mm) }
+  lug = extrude(lug_plan, 60 mm, both: true)
+  lug_hole = hole(lug.right, at: [522.12 mm, 594.02 mm], d: 18 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

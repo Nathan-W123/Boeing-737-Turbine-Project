@@ -1,0 +1,10 @@
+partdown 3
+part "Core wiring 2" {
+  material "7075-T6"
+  color "#b5533a"
+  made by machine then coat
+  or made by layup, material "Carbon fiber epoxy" (density: 1600 kg/m3, modulus: 70 GPa, yield: 600 MPa)
+  // Second, separate path for the sensors
+  run = tube(along: [[-196.92 mm, -778.92 mm, 341.08 mm], [-196.92 mm, -584.06 mm, 341.08 mm], [-159.79 mm, -490.02 mm, 276.77 mm], [-144.66 mm, -331.22 mm, 250.56 mm], [-233.23 mm, -290.82 mm, 403.97 mm], [-231.23 mm, -100 mm, 400.51 mm], [-213.85 mm, 50 mm, 370.4 mm], [-297.74 mm, 412.12 mm, 515.71 mm]], d: 15 mm, bend: 18 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

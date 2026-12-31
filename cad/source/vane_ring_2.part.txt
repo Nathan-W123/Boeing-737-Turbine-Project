@@ -1,0 +1,18 @@
+partdown 3
+part "Variable vane ring and levers" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#c0b18f"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Unison ring turns one row of vanes together
+  sketch ring_1_section on yz {
+    ring = polygon([[-695.25 mm, 349.06 mm], [-687.25 mm, 349.06 mm], [-687.25 mm, 358.06 mm], [-695.25 mm, 358.06 mm]])
+  }
+  ring_1 = revolve(ring_1_section, axis: x)
+  // A lever on every other vane
+  sketch levers_1_plan on xz(694.25 mm) { arms = spin(rect(8 mm, 5 mm, center: [0, 350.06 mm]), count: 30) }
+  levers_1 = extrude(levers_1_plan, 20.97 mm)
+  sketch posts_1_plan on xz(707.23 mm) { posts = spin(rect(8 mm, 33 mm, center: [0, 335.06 mm]), count: 30) }
+  posts_1 = extrude(posts_1_plan, 8 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

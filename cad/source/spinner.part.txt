@@ -1,0 +1,14 @@
+partdown 3
+part "Spinner" {
+  material "7075-T6"
+  color "#4f565e"
+  made by machine then coat
+  or made by layup, material "Carbon fiber epoxy" (density: 1600 kg/m3, modulus: 70 GPa, yield: 600 MPa)
+  // Smooth nose that parts the air and sheds ice
+  sketch nose_section on yz {
+    shell = path([-1653.89 mm, 0], spline([[-1631.89 mm, 39.9 mm], [-1563.89 mm, 102.74 mm], [-1478.89 mm, 165.58 mm], [-1406.39 mm, 199.49 mm]]), line([-1406.39 mm, 189.49 mm]), spline([[-1478.89 mm, 157.58 mm], [-1563.89 mm, 94.74 mm], [-1625.89 mm, 33.9 mm], [-1641.89 mm, 0]]))
+    seat = polygon([[-1417.89 mm, 137.49 mm], [-1406.39 mm, 137.49 mm], [-1406.39 mm, 193.49 mm], [-1417.89 mm, 193.49 mm]])
+  }
+  nose = revolve(nose_section, axis: x)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

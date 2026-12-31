@@ -1,0 +1,10 @@
+partdown 3
+part "Oil feed pipe" {
+  material "304 stainless"
+  color "#c3c7c9"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // Fresh oil for the rear bearings
+  run = tube(along: [[-135.39 mm, -778.92 mm, -371.98 mm], [-135.39 mm, -584.06 mm, -371.98 mm], [-109.99 mm, -490.02 mm, -302.19 mm], [-99.64 mm, -331.22 mm, -273.75 mm], [-160.22 mm, -290.82 mm, -440.21 mm], [-158.86 mm, -100 mm, -436.45 mm], [-146.97 mm, 50 mm, -403.79 mm], [-210.69 mm, 452.12 mm, -578.87 mm], [-207.21 mm, 564.12 mm, -569.3 mm]], d: 16 mm, bend: 20 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

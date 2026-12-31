@@ -1,0 +1,13 @@
+partdown 3
+part "Clamp bolt M6" {
+  material "Inconel 718 bolt" (density: 8190 kg/m3, modulus: 180 GPa, yield: 1030 MPa)
+  color "#c9c4ba"
+  bought
+  designation "M6 x 16 hex head, Inconel 718"
+  sketch head_plan on xy { head = ngon(6, across: 8 mm, turn: 90 deg) }
+  head = extrude(head_plan, 4 mm)
+  sketch shank_plan on xy { shank = circle(d: 6 mm) }
+  shank = extrude(shank_plan, 19 mm, down: true)
+  crown = chamfer(edges(head.top), 0.5 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,264 @@
+partdown 3
+part "Cooled turbine blade" {
+  material "CMSX-4 single crystal" (density: 8700 kg/m3, modulus: 125 GPa, yield: 900 MPa)
+  color "#cfc6b2"
+  made by cast then grind then drill then coat as "Single-crystal investment casting"
+  or made by print(process: "DMLS"), material "Inconel 718" (density: 8190 kg/m3, modulus: 200 GPa, yield: 1030 MPa), warning "Printed grains creep far sooner than a single crystal at these temperatures"
+
+  // Flow path, shared with every other file
+  param blades: count = 90 in 60..100 "Number of blades"
+  param r_hub = 288.61 mm in 280..345 mm "Hub radius"
+  param r_tip = 336.58 mm in 330..400 mm "Tip radius"
+  param cax = 24.96 mm in 18..45 mm "Axial chord"
+  // Metal angles from axial, at the hub, the middle and the tip
+  param in_hub = 60.35 deg in 0..70 deg "Inlet angle at hub"
+  param in_mid = 52.89 deg in 0..70 deg "Inlet angle at mid-span"
+  param in_tip = 42.81 deg in -20..70 deg "Inlet angle at tip"
+  param out_hub = 65.36 deg in 40..78 deg "Exit angle at hub"
+  param out_mid = 65.98 deg in 40..78 deg "Exit angle at mid-span"
+  param out_tip = 66.63 deg in 40..78 deg "Exit angle at tip"
+  param turn: ratio = 0.45 in 0.25..0.7 "Where the turn peaks, as a share of the chord"
+  param taper: ratio = 0.701 in 0.6..1.1 "Tip chord as a share of hub chord"
+  // Sideways place of each section, so that its centre of mass lies on a radial line
+  param stack_hub = -3.185 mm in -20..20 mm "Stacking at hub"
+  param stack_mid = 2.342 mm in -20..20 mm "Stacking at mid-span"
+  param stack_tip = 6.915 mm in -20..20 mm "Stacking at tip"
+  param axial_hub = 0.148 mm in -10..10 mm "Axial place at hub"
+  param axial_mid = 0.246 mm in -10..10 mm "Axial place at mid-span"
+  param axial_tip = 0.576 mm in -10..10 mm "Axial place at tip"
+  param t_hub = 4.853 mm in 3..12 mm "Thickest point at hub"
+  param t_tip = 2.072 mm in 2..10 mm "Thickest point at tip"
+  param t_edge = 1 mm in 0.6..3 mm "Trailing edge thickness"
+  // Cooling
+  param wall = 1.88 mm in 0.6..4 mm "Airfoil wall at hub"
+  param wall_tip = 0.8 mm in 0.6..3 mm "Airfoil wall at tip"
+  param cap = 1.6 mm in 0.8..4 mm "Tip cap"
+  param squealer = 1.2 mm in 0.5..3 mm "Tip pocket depth"
+  param film_w = 0.3 mm in 0.2..0.8 mm "Film hole, width"
+  param film_h = 1.04 mm in 0.3..2 mm "Film hole, height on the skin"
+  param film_lean = 53.07 deg in 20..89.9 deg "Film hole angle to the skin"
+  param slot_w = 0.3 mm in 0.2..0.8 mm "Trailing edge slot width"
+  param slot_h = 2.1 mm in 0.5..3 mm "Trailing edge slot height"
+  param tip_d = 0.7 mm in 0.3..1.2 mm "Tip hole"
+  // Platform, shank and root
+  param foot_r = 2.2 mm in 0.5..3 mm "Foot flare, width"
+  param foot_h = 7 mm in 2..12 mm "Foot flare, height"
+  param shank_edge = 1.6 mm in 0.5..3 mm "Shank margin round the airfoil"
+  param rim_w = 28 mm in 25..70 mm "Disk rim width"
+  param r_rim = 274.61 mm in 250..330 mm "Disk rim radius"
+  param root_h = 18.18 mm in 16..45 mm "Root depth"
+  param neck_w = 8.24 mm in 6..16 mm "Root neck width"
+  param plat_t = 3.4 mm in 2..7 mm "Platform thickness"
+
+  let span = r_tip - r_hub
+  // A parabola through the hub, middle and tip values
+  let mix = formula(v, a, b, c, is: a * (1 - v) * (1 - 2 * v) + b * 4 * v * (1 - v) + c * v * (2 * v - 1))
+  let ti = formula(v, is: tan(mix(v, in_hub, in_mid, in_tip)))
+  let to = formula(v, is: tan(mix(v, out_hub, out_mid, out_tip)))
+  let chord = formula(v, is: cax * (1 + (taper - 1) * v))
+  let kx = formula(v, is: turn * chord(v) * ti(v))
+  let ex = formula(v, is: kx(v) - (1 - turn) * chord(v) * to(v))
+  let lx = formula(v, is: mix(v, stack_hub, stack_mid, stack_tip))
+  let ky = formula(v, is: turn * chord(v))
+  // Camber line, a curve tangent to the flow at both ends
+  let cx = formula(v, u, is: lx(v) + 2 * u * (1 - u) * kx(v) + u * u * ex(v))
+  let cy = formula(v, u, is: mix(v, axial_hub, axial_mid, axial_tip) - chord(v) / 2 + 2 * u * (1 - u) * ky(v) + u * u * chord(v))
+  let dx = formula(v, u, is: 2 * (1 - 2 * u) * kx(v) + 2 * u * ex(v))
+  let dy = formula(v, u, is: 2 * (1 - 2 * u) * ky(v) + 2 * u * chord(v))
+  let dl = formula(v, u, is: sqrt(dx(v, u) * dx(v, u) + dy(v, u) * dy(v, u)))
+  let tm = formula(v, is: t_hub + (t_tip - t_hub) * v)
+  // Half thickness, signed: s from -1 (pressure side edge) through 0 (nose) to 1
+  let half = formula(v, s, is: 5 * tm(v) * (0.2969 * s - 0.126 * s * abs(s) - 0.3516 * s * abs(s) * s * s + 0.2843 * s * abs(s) * s * s * s * s - 0.1036 * s * abs(s) * s * s * s * s * s * s) + t_edge / 2 * s * abs(s))
+  let px = formula(v, u, h, is: cx(v, u) + h * dy(v, u) / dl(v, u))
+  let py = formula(v, u, h, is: cy(v, u) - h * dx(v, u) / dl(v, u))
+  // Walks once round the foil: along both sides, then round the trailing edge
+  let step = formula(w, is: w - 30 * floor(w / 30))
+  let way = formula(w, is: min(1, max(-1, step(w) / 12 - 1)))
+  let rear = formula(w, is: min(1, max(0, step(w) - 24)))
+  let bow = formula(w, is: 90 deg - (step(w) - 24) * 30 deg)
+  let foil_x = formula(v, w, is: (1 - rear(w)) * px(v, way(w) * way(w), half(v, way(w))) + rear(w) * (px(v, 1, t_edge / 2 * sin(bow(w))) + t_edge / 2 * cos(bow(w)) * dx(v, 1) / dl(v, 1)))
+  let foil_y = formula(v, w, is: (1 - rear(w)) * py(v, way(w) * way(w), half(v, way(w))) + rear(w) * (py(v, 1, t_edge / 2 * sin(bow(w))) + t_edge / 2 * cos(bow(w)) * dy(v, 1) / dl(v, 1)))
+  let foil = formula(v, is: plot(w, from: 0, to: 30, count: 31, at: [foil_x(v, w), foil_y(v, w), r_hub + span * v]))
+
+  // Platform: its sides follow the airfoil, so 80 of them close the hub wall
+  let pitch_x = 2 * pi * r_hub / blades
+  let gap = 0.5 mm
+  let edge_x = formula(u, is: cx(0, u))
+  let side_pts = [[edge_x(0) - 0.5 mm, -rim_w / 2], [edge_x(0.12), cy(0, 0.12)], [edge_x(0.45), cy(0, 0.45)], [edge_x(0.8), cy(0, 0.8)], [edge_x(1) - 0.5 mm, rim_w / 2]]
+  let shift = formula(p, s, is: [p[0] + s * (pitch_x - gap) / 2, p[1]])
+  sketch platform_plan on xy(r_hub - plat_t - 3 mm) {
+    outline = path(shift(side_pts[0], 1), spline([shift(side_pts[1], 1), shift(side_pts[2], 1), shift(side_pts[3], 1), shift(side_pts[4], 1)]), line(shift(side_pts[4], -1)), spline([shift(side_pts[3], -1), shift(side_pts[2], -1), shift(side_pts[1], -1), shift(side_pts[0], -1)]))
+  }
+  platform = extrude(platform_plan, plat_t + 4 mm)
+  // Trimmed to the round hub wall
+  sketch platform_ring on yz { band = rect(rim_w + 2 mm, plat_t, center: [0, r_hub - plat_t / 2]) }
+  hub_wall = cut(platform_ring, axis: x, outside: true)
+
+  // The airfoil, buried a little in the platform
+  airfoil = sew([plot(k, from: 0, to: 8, count: 9, at: foil(-0.05 + 1.05 * k / 8))])
+
+  // Tip ground round, to run close to the shroud
+  sketch tip_ring on yz { waste = rect(rim_w + 20 mm, 10 mm, center: [0, r_tip + 5 mm]) }
+  tip_grind = cut(tip_ring, axis: x)
+  // Flares the airfoil foot into the platform. It is taller than it is wide, since that spreads
+  // the bending better than a round fillet of the same width
+  // Which way is outward at each of the 31 outline points, and how far the round hub wall has dropped there
+  let outward = [[-0.4872, -0.8733], [-0.5863, -0.8101], [-0.7231, -0.6908], [-0.8852, -0.4651], [-0.9937, -0.1121], [-0.9759, 0.2182], [-0.8976, 0.4408], [-0.8215, 0.5702], [-0.7788, 0.6273], [-0.7784, 0.6277], [-0.8325, 0.554], [-0.9581, 0.2864], [-0.8647, -0.5023], [-0.1936, -0.9811], [0.1641, -0.9864], [0.3534, -0.9355], [0.5057, -0.8627], [0.6647, -0.7471], [0.8386, -0.5448], [0.9795, -0.2016], [0.9688, 0.2477], [0.7913, 0.6114], [0.593, 0.8052], [0.4456, 0.8952], [0.3431, 0.9393], [-0.0075, 1], [-0.5794, 0.815], [-0.9093, 0.4161], [-0.9955, -0.0943], [-0.815, -0.5794], [-0.4872, -0.8733]]
+  let drop = [0.3174 mm, 0.0571 mm, 0.0017 mm, 0.0028 mm, 0.0063 mm, 0.0056 mm, 0.0028 mm, 0.0002 mm, 0.001 mm, 0.0063 mm, 0.0139 mm, 0.0198 mm, 0.0191 mm, 0.0101 mm, 0.0023 mm, 0.0004 mm, 0.0101 mm, 0.035 mm, 0.072 mm, 0.1053 mm, 0.1047 mm, 0.0598 mm, 0.0075 mm, 0.0264 mm, 0.2795 mm, 0.2988 mm, 0.3233 mm, 0.3392 mm, 0.3434 mm, 0.3346 mm, 0.3174 mm]
+  // How much of the flare's width fits there before the platform ends
+  let fits = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.473, 0.478, 0.706, 1, 1, 1, 1, 1, 1, 1, 1, 0.299, 0.261, 0.37, 0.943, 1, 1, 1]
+  // Levels: 0 is flat inside the platform, 1 and 2 lie on its face, 3 to 8 climb the flare, 9 and 10 end inside the airfoil
+  let climb = formula(k, is: min(6, max(0, k - 2)) * 15 deg)
+  let rise = formula(k, is: foot_h * (1 - cos(climb(k))) - 0.03 mm + max(0, k - 8) * 1.2 mm - 1.4 mm * max(0, 1 - k))
+  let grow = formula(k, w, is: foot_r * fits[w] * (1 - sin(climb(k))) - 0.08 mm - max(0, k - 8) * 0.06 mm)
+  let foot_v = formula(k, is: max(0, rise(k)) / span)
+  let foot_at = formula(k, w, is: [foil_x(foot_v(k), w) + grow(k, w) * outward[w][0], foil_y(foot_v(k), w) + grow(k, w) * outward[w][1], r_hub + rise(k) - drop[w] * min(1, k) * min(1, 10 - k)])
+  foot_flare = sew([plot(k, from: 0, to: 10, count: 11, at: plot(w, from: 0, to: 30, count: 31, at: foot_at(k, w)))])
+
+  // Shank: blends the airfoil's curved foot smoothly into the straight root, so that the pull
+  // spreads evenly and the thin rear of the airfoil has something to stand on
+  let deep = formula(k, is: r_rim - k * root_h)
+  let ease = formula(q, is: min(1, max(0, q)) * min(1, max(0, q)) * (3 - 2 * min(1, max(0, q))))
+  let turn_at = formula(w, n, is: (w - n * floor(w / n)) * 360 deg / n)
+  // One lap round a box with round corners: fore runs from -1 (front) to 1 (back), side from -1 to 1
+  let fore = formula(w, n, is: cos(turn_at(w, n)) / sqrt(max(abs(cos(turn_at(w, n))), 0.000001)))
+  let side = formula(w, n, is: sin(turn_at(w, n)) / sqrt(max(abs(sin(turn_at(w, n))), 0.000001)))
+  // The same lap round a box with nearly square corners, for the straight root
+  let edge_of = formula(c, is: c / max(abs(c), 0.000001) * sqrt(sqrt(sqrt(abs(c)))))
+  let plat_low = r_hub - plat_t
+  let shank_z = formula(k, is: r_rim - 1.6 mm + (plat_low - r_rim + 3.5 mm) * k / 7)
+  let ramp = formula(z, is: min(1, max(0, (z - r_rim - 0.4 mm) / (plat_low - r_rim - 0.4 mm))))
+  let spread = formula(z, is: 0.55 * ramp(z) + 0.45 * ease(ramp(z)))
+  let margin = formula(z, is: shank_edge + 1.2 mm * ease((z - plat_low + 2.2 mm) / 3.6 mm))
+  let waist = formula(z, is: neck_w / 2 + 0.4 mm - 1.6 mm * (1 - ease((z - r_rim + 1.6 mm) / 4 mm)))
+  let shell_u = formula(w, is: 0.4775 + 0.5025 * fore(w, 40))
+  let shell_h = formula(z, w, is: side(w, 40) * (half(0, sqrt(min(1, max(0, shell_u(w))))) + margin(z)))
+  let flank_x = formula(z, w, is: edge_of(sin(turn_at(w, 40))) * waist(z))
+  let swept_x = formula(z, w, is: spread(z) * px(0, shell_u(w), shell_h(z, w)) + (1 - spread(z)) * flank_x(z, w))
+  // On the hollow side the wall also runs straight up from the root, so that the pull has a direct way down
+  let hollow = formula(w, is: min(1, max(0, -1000 * sin(turn_at(w, 40)))))
+  let shell_x = formula(z, w, is: swept_x(z, w) - hollow(w) * (swept_x(z, w) - flank_x(z, w) + sqrt((swept_x(z, w) - flank_x(z, w)) * (swept_x(z, w) - flank_x(z, w)) + 1 mm * 1 mm)) / 2)
+  let shell_y = formula(z, w, is: min(rim_w / 2 - 0.25 mm, max(0.25 mm - rim_w / 2, spread(z) * py(0, shell_u(w), shell_h(z, w)) + (1 - spread(z)) * edge_of(cos(turn_at(w, 40))) * (rim_w / 2 - 0.25 mm))))
+  shank = sew([plot(k, from: 0, to: 7, count: 8, at: plot(w, from: 0, to: 40, count: 41, at: [shell_x(shank_z(k), w), shell_y(shank_z(k), w), shank_z(k)]))])
+  // Three pairs of load flanks, with wide round necks between them so that the pull flows past smoothly.
+  // Each point is a share of the neck width and of the root depth, and has its own corner radius
+  let half_tree = [[0.4997, -0.1001], [0.4997, 0.1386], [0.6741, 0.2307], [0.6741, 0.2794], [0.3978, 0.3785], [0.3978, 0.4633], [0.5648, 0.5515], [0.5648, 0.6002], [0.2959, 0.6967], [0.2959, 0.7815], [0.4629, 0.8697], [0.4629, 0.9184], [0.2354, 1]]
+  let tree_round = [0, 2.008 mm, 0.99 mm, 0.99 mm, 1.758 mm, 1.758 mm, 0.99 mm, 0.99 mm, 1.758 mm, 1.758 mm, 0.99 mm, 0.99 mm, 0, 0, 0.99 mm, 0.99 mm, 1.758 mm, 1.758 mm, 0.99 mm, 0.99 mm, 1.758 mm, 1.758 mm, 0.99 mm, 0.99 mm, 2.008 mm, 0]
+  // Fir-tree root, which slides into the disk from behind
+  sketch root_plan on xz {
+    root = polygon(plot(k, from: 0, to: 25, count: 26, at: [half_tree[min(k, 25 - k)][0] * neck_w * (1 - 2 * floor(k / 13)), deep(half_tree[min(k, 25 - k)][1])]), corner: tree_round)
+  }
+  root = extrude(root_plan, rim_w, both: true)
+
+  // Cooling: three passages with round ends feed air from the root to the tip
+  let side_of = formula(w, is: 1 - 2 * (1 - abs(1 - floor(w / 9))))
+  let along = formula(w, is: min(1, max(0, (w - 9 * floor(w / 9) - 1) / 6)))
+  let frac = formula(w, is: (1 - side_of(w)) / 2 * along(w) + (1 + side_of(w)) / 2 * (1 - along(w)))
+  let blend = formula(z, is: ease((z - r_hub + 15 mm) / 15 mm))
+  let at_v = formula(z, is: max(0, (z - r_hub) / span))
+  let room = formula(v, u, is: max(0.4 mm, half(v, sqrt(min(1, max(0, u)))) - wall - (wall_tip - wall) * min(1, v)))
+  let lane_u = formula(ua, ub, w, is: (ua + ub) / 2 + (ub - ua) / 2 * fore(w, 20))
+  let lane_x = formula(z, u, w, is: blend(z) * px(at_v(z), u, side(w, 20) * room(at_v(z), u)) + (1 - blend(z)) * side(w, 20) * neck_w * 0.142)
+  let lane_y = formula(z, u, ya, yb, w, is: blend(z) * py(at_v(z), u, side(w, 20) * room(at_v(z), u)) + (1 - blend(z)) * rim_w * ((ya + yb) / 2 + (yb - ya) / 2 * fore(w, 20)))
+  let lane = formula(z, ua, ub, ya, yb, is: plot(w, from: 0, to: 20, count: 21, at: [lane_x(z, lane_u(ua, ub, w), w), lane_y(z, lane_u(ua, ub, w), ya, yb, w), z]))
+  let z_low = r_rim - root_h - 1 mm
+  let z_high = r_tip - squealer - cap
+  let height_at = formula(k, is: z_low + (z_high - z_low) * k / 28)
+  nose_passage = cut(sew: [plot(k, from: 0, to: 28, count: 29, at: lane(height_at(k), 0.045, 0.245, -0.396, -0.252))])
+  middle_passage = cut(sew: [plot(k, from: 0, to: 28, count: 29, at: lane(height_at(k), 0.295, 0.47, -0.176, -0.036))])
+  rear_passage = cut(sew: [plot(k, from: 0, to: 28, count: 29, at: lane(height_at(k), 0.52, 0.77, 0.043, 0.2))])
+  // Pocket in the tip, so that a rub touches only a thin rim
+  tip_pocket = cut(sew: [plot(k, from: 0, to: 3, count: 4, at: plot(w, from: 0, to: 18, count: 19, at: [px(1, 0.05 + 0.72 * frac(w), -side_of(w) * room(1, 0.05 + 0.72 * frac(w))), py(1, 0.05 + 0.72 * frac(w), -side_of(w) * room(1, 0.05 + 0.72 * frac(w))), r_tip - squealer + k * 1 mm]))])
+
+  // Every film hole is a straight way from the middle of its passage out through the skin. It is an
+  // upright oval, taller along the main pull than it is wide, so that the stress flows past it more smoothly
+  let run_in = formula(v, u, is: half(v, sqrt(u)) / tan(film_lean))
+  let low_v = formula(v, u, aim, is: v - run_in(v, u) * cos(aim) / span)
+  let low_u = formula(v, u, aim, is: u - run_in(v, u) * sin(aim) / dl(v, u))
+  let hole_in = formula(v, u, aim, is: [px(low_v(v, u, aim), low_u(v, u, aim), 0 mm), py(low_v(v, u, aim), low_u(v, u, aim), 0 mm), r_hub + span * low_v(v, u, aim)])
+  let hole_mouth = formula(v, u, sd, is: [px(v, u, sd * half(v, sqrt(u))), py(v, u, sd * half(v, sqrt(u))), r_hub + span * v])
+  let skin_way = formula(v, u, is: [dx(v, u) / dl(v, u), dy(v, u) / dl(v, u)])
+  let lap_at = formula(w, is: (w - 16 * floor(w / 16)) * 22.5 deg)
+  let oval = formula(a, m, g, t, is: plot(w, from: 0, to: 16, count: 17, at: [a[0] + t * (m[0] - a[0]) + film_w / 2 * cos(lap_at(w)) * g[0], a[1] + t * (m[1] - a[1]) + film_w / 2 * cos(lap_at(w)) * g[1], a[2] + t * (m[2] - a[2]) + film_h / 2 * sin(lap_at(w))]))
+  // Lays cool air over the back of the blade
+  let back_row_u = 0.2
+  let back_row_aim = -13.52 deg
+  let back_row_1_from = hole_in(0.4, back_row_u, back_row_aim)
+  let back_row_1_to = hole_mouth(0.4, back_row_u, 1)
+  let back_row_1_way = skin_way(0.4, back_row_u)
+  back_row_1 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(back_row_1_from, back_row_1_to, back_row_1_way, k * 0.9))])
+  let back_row_2_from = hole_in(0.4686, back_row_u, back_row_aim)
+  let back_row_2_to = hole_mouth(0.4686, back_row_u, 1)
+  let back_row_2_way = skin_way(0.4686, back_row_u)
+  back_row_2 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(back_row_2_from, back_row_2_to, back_row_2_way, k * 0.9))])
+  let back_row_3_from = hole_in(0.5371, back_row_u, back_row_aim)
+  let back_row_3_to = hole_mouth(0.5371, back_row_u, 1)
+  let back_row_3_way = skin_way(0.5371, back_row_u)
+  back_row_3 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(back_row_3_from, back_row_3_to, back_row_3_way, k * 0.9))])
+  let back_row_4_from = hole_in(0.6057, back_row_u, back_row_aim)
+  let back_row_4_to = hole_mouth(0.6057, back_row_u, 1)
+  let back_row_4_way = skin_way(0.6057, back_row_u)
+  back_row_4 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(back_row_4_from, back_row_4_to, back_row_4_way, k * 0.9))])
+  let back_row_5_from = hole_in(0.6743, back_row_u, back_row_aim)
+  let back_row_5_to = hole_mouth(0.6743, back_row_u, 1)
+  let back_row_5_way = skin_way(0.6743, back_row_u)
+  back_row_5 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(back_row_5_from, back_row_5_to, back_row_5_way, k * 0.9))])
+  let back_row_6_from = hole_in(0.7429, back_row_u, back_row_aim)
+  let back_row_6_to = hole_mouth(0.7429, back_row_u, 1)
+  let back_row_6_way = skin_way(0.7429, back_row_u)
+  back_row_6 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(back_row_6_from, back_row_6_to, back_row_6_way, k * 0.9))])
+  let back_row_7_from = hole_in(0.8114, back_row_u, back_row_aim)
+  let back_row_7_to = hole_mouth(0.8114, back_row_u, 1)
+  let back_row_7_way = skin_way(0.8114, back_row_u)
+  back_row_7 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(back_row_7_from, back_row_7_to, back_row_7_way, k * 0.9))])
+  let back_row_8_from = hole_in(0.88, back_row_u, back_row_aim)
+  let back_row_8_to = hole_mouth(0.88, back_row_u, 1)
+  let back_row_8_way = skin_way(0.88, back_row_u)
+  back_row_8 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(back_row_8_from, back_row_8_to, back_row_8_way, k * 0.9))])
+  // Lets the spent air out over the hollow side
+  let hollow_row_u = 0.7
+  let hollow_row_aim = 24.17 deg
+  let hollow_row_1_from = hole_in(0.573, hollow_row_u, hollow_row_aim)
+  let hollow_row_1_to = hole_mouth(0.573, hollow_row_u, -1)
+  let hollow_row_1_way = skin_way(0.573, hollow_row_u)
+  hollow_row_1 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(hollow_row_1_from, hollow_row_1_to, hollow_row_1_way, k * 0.9))])
+  let hollow_row_2_from = hole_in(0.6497, hollow_row_u, hollow_row_aim)
+  let hollow_row_2_to = hole_mouth(0.6497, hollow_row_u, -1)
+  let hollow_row_2_way = skin_way(0.6497, hollow_row_u)
+  hollow_row_2 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(hollow_row_2_from, hollow_row_2_to, hollow_row_2_way, k * 0.9))])
+  let hollow_row_3_from = hole_in(0.7265, hollow_row_u, hollow_row_aim)
+  let hollow_row_3_to = hole_mouth(0.7265, hollow_row_u, -1)
+  let hollow_row_3_way = skin_way(0.7265, hollow_row_u)
+  hollow_row_3 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(hollow_row_3_from, hollow_row_3_to, hollow_row_3_way, k * 0.9))])
+  let hollow_row_4_from = hole_in(0.8033, hollow_row_u, hollow_row_aim)
+  let hollow_row_4_to = hole_mouth(0.8033, hollow_row_u, -1)
+  let hollow_row_4_way = skin_way(0.8033, hollow_row_u)
+  hollow_row_4 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(hollow_row_4_from, hollow_row_4_to, hollow_row_4_way, k * 0.9))])
+  let hollow_row_5_from = hole_in(0.88, hollow_row_u, hollow_row_aim)
+  let hollow_row_5_to = hole_mouth(0.88, hollow_row_u, -1)
+  let hollow_row_5_way = skin_way(0.88, hollow_row_u)
+  hollow_row_5 = cut(sew: [plot(k, from: 0, to: 2, count: 3, at: oval(hollow_row_5_from, hollow_row_5_to, hollow_row_5_way, k * 0.9))])
+  // Slots cast in with the core let most of the cooling air out through the trailing edge.
+  // Each is taller along the pull than it is wide, so that the stress flows past it smoothly
+  let slot_turn = formula(w, is: (w - 16 * floor(w / 16)) * 22.5 deg)
+  let slot_v = formula(v, w, is: v + slot_h / 2 * sin(slot_turn(w)) / span)
+  let slot_pt = formula(v, u, w, is: [px(slot_v(v, w), u, slot_w / 2 * cos(slot_turn(w))), py(slot_v(v, w), u, slot_w / 2 * cos(slot_turn(w))), r_hub + span * slot_v(v, w)])
+  let slot_ring = formula(v, u, is: plot(w, from: 0, to: 16, count: 17, at: slot_pt(v, u, w)))
+  edge_slot_1 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.28, 0.73 + 0.06 * k))])
+  edge_slot_2 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.36, 0.73 + 0.06 * k))])
+  edge_slot_3 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.44, 0.73 + 0.06 * k))])
+  edge_slot_4 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.52, 0.73 + 0.06 * k))])
+  edge_slot_5 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.6, 0.73 + 0.06 * k))])
+  edge_slot_6 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.68, 0.73 + 0.06 * k))])
+  edge_slot_7 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.76, 0.73 + 0.06 * k))])
+  edge_slot_8 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.84, 0.73 + 0.06 * k))])
+  edge_slot_9 = cut(sew: [plot(k, from: 0, to: 5, count: 6, at: slot_ring(0.92, 0.73 + 0.06 * k))])
+  // One small hole at the tip of each passage carries grit out and keeps the air moving
+  let tip_way = formula(u, is: [[px(1.03, u, 0 mm), py(1.03, u, 0 mm), r_hub + span * 1.03], [px(0.92, u, 0 mm), py(0.92, u, 0 mm), r_hub + span * 0.92]])
+  tip_hole_1 = cut(along: tip_way(0.145), d: tip_d)
+  tip_hole_2 = cut(along: tip_way(0.3825), d: tip_d)
+  tip_hole_3 = cut(along: tip_way(0.645), d: tip_d)
+
+  // Its own origin lies on the engine axis
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

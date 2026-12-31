@@ -1,0 +1,10 @@
+partdown 3
+part "Oil vent pipe" {
+  material "304 stainless"
+  color "#b9bec1"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // Lets the bearing housings breathe
+  run = tube(along: [[-82.72 mm, -778.92 mm, -389.15 mm], [-82.72 mm, -584.06 mm, -389.15 mm], [-67.28 mm, -490.02 mm, -316.51 mm], [-60.98 mm, -331.22 mm, -286.91 mm], [-97.82 mm, -290.82 mm, -460.18 mm], [-96.98 mm, -100 mm, -456.27 mm], [-89.76 mm, 50 mm, -422.27 mm], [-128.49 mm, 452.12 mm, -604.51 mm]], d: 19 mm, bend: 22 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

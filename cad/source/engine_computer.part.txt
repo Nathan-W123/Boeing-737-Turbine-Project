@@ -1,0 +1,27 @@
+partdown 3
+part "Engine computer" {
+  material "7075-T6"
+  color "#6f8a93"
+  made by machine then coat
+  or made by layup, material "Carbon fiber epoxy" (density: 1600 kg/m3, modulus: 70 GPa, yield: 600 MPa)
+  // Finned box, cooled by outside air
+  sketch box_plan on xz(1445.89 mm) {
+    box = path([760.29 mm, -307.18 mm], line([830.76 mm, -335.65 mm]), arc([575.94 mm, -686.38 mm], through: [724.88 mm, -526.66 mm]), line([527.09 mm, -628.16 mm]), arc([760.29 mm, -307.18 mm], through: [663.39 mm, -481.98 mm]))
+  }
+  box = extrude(box_plan, 230 mm)
+  sketch fin_plan on xz(1455.89 mm) {
+    fin_0 = path([821.09 mm, -348.53 mm], line([837.66 mm, -355.57 mm]), arc([831.33 mm, -370.13 mm], through: [834.52 mm, -362.86 mm]), line([814.88 mm, -362.81 mm]), arc([821.09 mm, -348.53 mm], through: [818.02 mm, -355.68 mm]))
+    fin_1 = path([805.11 mm, -384.02 mm], line([821.35 mm, -391.77 mm]), arc([814.39 mm, -406.04 mm], through: [817.9 mm, -398.92 mm]), line([798.28 mm, -398.01 mm]), arc([805.11 mm, -384.02 mm], through: [801.72 mm, -391.03 mm]))
+    fin_2 = path([787.59 mm, -418.77 mm], line([803.48 mm, -427.22 mm]), arc([795.9 mm, -441.18 mm], through: [799.72 mm, -434.21 mm]), line([780.16 mm, -432.45 mm]), arc([787.59 mm, -418.77 mm], through: [783.9 mm, -425.63 mm]))
+    fin_3 = path([768.57 mm, -452.72 mm], line([784.08 mm, -461.86 mm]), arc([775.9 mm, -475.47 mm], through: [780.02 mm, -468.68 mm]), line([760.56 mm, -466.07 mm]), arc([768.57 mm, -452.72 mm], through: [764.59 mm, -459.41 mm]))
+    fin_4 = path([748.09 mm, -485.82 mm], line([763.19 mm, -495.62 mm]), arc([754.42 mm, -508.87 mm], through: [758.84 mm, -502.26 mm]), line([739.5 mm, -498.8 mm]), arc([748.09 mm, -485.82 mm], through: [743.83 mm, -492.33 mm]))
+    fin_5 = path([726.19 mm, -517.99 mm], line([740.85 mm, -528.44 mm]), arc([731.51 mm, -541.29 mm], through: [736.21 mm, -534.88 mm]), line([717.04 mm, -530.58 mm]), arc([726.19 mm, -517.99 mm], through: [721.64 mm, -524.3 mm]))
+    fin_6 = path([702.91 mm, -549.17 mm], line([717.09 mm, -560.25 mm]), arc([707.2 mm, -572.68 mm], through: [712.17 mm, -566.49 mm]), line([693.21 mm, -561.35 mm]), arc([702.91 mm, -549.17 mm], through: [698.09 mm, -555.28 mm]))
+    fin_7 = path([678.28 mm, -579.31 mm], line([691.97 mm, -591 mm]), arc([681.55 mm, -602.98 mm], through: [686.79 mm, -597.01 mm]), line([668.07 mm, -591.06 mm]), arc([678.28 mm, -579.31 mm], through: [673.2 mm, -585.2 mm]))
+    fin_8 = path([652.37 mm, -608.34 mm], line([665.53 mm, -620.62 mm]), arc([654.6 mm, -632.14 mm], through: [660.09 mm, -626.4 mm]), line([641.65 mm, -619.64 mm]), arc([652.37 mm, -608.34 mm], through: [647.03 mm, -614.01 mm]))
+    fin_9 = path([625.21 mm, -636.22 mm], line([637.83 mm, -649.06 mm]), arc([626.4 mm, -660.09 mm], through: [632.14 mm, -654.6 mm]), line([614.01 mm, -647.03 mm]), arc([625.21 mm, -636.22 mm], through: [619.64 mm, -641.65 mm]))
+    fin_10 = path([596.86 mm, -662.89 mm], line([608.91 mm, -676.26 mm]), arc([597.01 mm, -686.79 mm], through: [602.98 mm, -681.55 mm]), line([585.2 mm, -673.2 mm]), arc([596.86 mm, -662.89 mm], through: [591.06 mm, -668.07 mm]))
+  }
+  fins = extrude(fin_plan, 210 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

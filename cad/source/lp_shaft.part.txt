@@ -1,0 +1,21 @@
+partdown 3
+part "Low-pressure shaft" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#8a9298"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Long inner shaft from the fan to the low-pressure turbine
+  sketch shaft_section on yz {
+    tube = polygon([[-1253.71 mm, 42.21 mm], [499.92 mm, 42.21 mm], [499.92 mm, 55.91 mm], [-1253.71 mm, 55.91 mm]])
+    rear_nut = polygon([[490.92 mm, 42.21 mm], [501.92 mm, 42.21 mm], [501.92 mm, 65.91 mm], [490.92 mm, 65.91 mm]])
+  }
+  shaft = revolve(shaft_section, axis: x)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Places for the airfoil segments
+  frame ring_9 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 9, about: y)
+  frame ring_10 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 10, about: y)
+  frame ring_11 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 11, about: y)
+  frame ring_13 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 13, about: y)
+  frame ring_16 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 16, about: y)
+  frame ring_24 = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 24, about: y)
+}

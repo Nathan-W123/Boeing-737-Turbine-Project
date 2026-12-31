@@ -1,0 +1,14 @@
+partdown 3
+part "Outer transition duct" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#a5886a"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Guides the hot gas out to the larger low-pressure turbine
+  sketch duct_section on yz {
+    wall = polygon([[31 mm, 339.58 mm], [39 mm, 341.08 mm], [103.61 mm, 377.97 mm], [117.61 mm, 385.97 mm], [117.61 mm, 388.57 mm], [103.61 mm, 380.57 mm], [39 mm, 343.68 mm], [31 mm, 342.18 mm]])
+    hanger = polygon([[83.61 mm, 369.2 mm], [87.61 mm, 369.2 mm], [87.61 mm, 381.3 mm], [83.61 mm, 381.3 mm]])
+  }
+  duct = revolve(duct_section, axis: x)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

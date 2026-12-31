@@ -1,0 +1,85 @@
+partdown 3
+part "Nozzle vane segment" {
+  use blade = part("blade.part")
+  material "Rene N5 single crystal" (density: 8640 kg/m3, modulus: 125 GPa, yield: 850 MPa)
+  color "#d9cfb8"
+  made by cast then grind then drill then coat as "Single-crystal investment casting"
+  or made by layup, material "SiC/SiC composite" (density: 2800 kg/m3, modulus: 250 GPa, yield: 150 MPa), warning "Weaker, so the bands must be redesigned"
+
+  param vanes: count = 40 in 30..60 "Number of vanes"
+  param cax = 34 mm in 22..55 mm "Axial chord"
+  param out_hub = 74.62 deg in 55..80 deg "Exit angle at hub"
+  param out_tip = 72.215 deg in 55..80 deg "Exit angle at tip"
+  param stagger = 47 deg in 25..60 deg "Stagger"
+  param t_max = 9 mm in 5..14 mm "Thickest point"
+  param t_edge = 1.4 mm in 0.6..3 mm "Trailing edge thickness"
+  param wall = 1.4 mm in 0.8..3 mm "Airfoil wall"
+  param band_t = 4 mm in 2.5..7 mm "Band thickness"
+  param row_gap = 12 mm in 6..25 mm "Gap to the blades"
+  param film_d = 0.8 mm in 0.4..1.4 mm "Film hole"
+
+  let span = blade.r_tip - blade.r_hub
+  let y_out = -blade.cax / 2 - row_gap
+  let y_in = y_out - cax
+  let to = formula(v, is: tan(out_hub + (out_tip - out_hub) * v))
+  let turn_at = formula(v, is: 1 - tan(stagger) / to(v))
+  let ex = cax * tan(stagger)
+  let lx = -ex * 0.42
+  let ky = formula(v, is: turn_at(v) * cax)
+  // Air enters straight and leaves at the exit angle
+  let cx = formula(v, u, is: lx + u * u * ex)
+  let cy = formula(v, u, is: y_in + 2 * u * (1 - u) * ky(v) + u * u * cax)
+  let dx = formula(v, u, is: 2 * u * ex)
+  let dy = formula(v, u, is: 2 * (1 - 2 * u) * ky(v) + 2 * u * cax)
+  let dl = formula(v, u, is: sqrt(dx(v, u) * dx(v, u) + dy(v, u) * dy(v, u)))
+  let half = formula(s, is: 5 * t_max * (0.2969 * s - 0.126 * s * abs(s) - 0.3516 * s * abs(s) * s * s + 0.2843 * s * abs(s) * s * s * s * s - 0.1036 * s * abs(s) * s * s * s * s * s * s) + t_edge / 2 * s * abs(s))
+  let px = formula(v, u, h, is: cx(v, u) + h * dy(v, u) / dl(v, u))
+  let py = formula(v, u, h, is: cy(v, u) - h * dx(v, u) / dl(v, u))
+  let way = formula(w, is: min(1, max(-1, (w - 1) / 12 - 1)) - 2 * floor(w / 27))
+
+  // Bands: slanted, so that the vane stays inside its own segment
+  let band_y0 = y_in - 8 mm
+  let band_y1 = -blade.rim_w / 2 - 3 mm
+  let slope = tan(stagger) * 0.8
+  let mid_y = (y_in + y_out) / 2
+  let bx = formula(y, s, r, is: r * tan((slope * (y - mid_y) / (blade.r_hub + span / 2)) * 1 rad + s * (180 deg / vanes - 0.05 deg)))
+  let plan_of = formula(r, is: polygon([[bx(band_y0, -1, r), band_y0], [bx(band_y0, 1, r), band_y0], [bx(band_y1, 1, r), band_y1], [bx(band_y1, -1, r), band_y1]]))
+  sketch hub_low on xy(blade.r_hub - 24 mm) { outline = plan_of(blade.r_hub - 24 mm) }
+  sketch hub_high on xy(blade.r_tip + 40 mm) { outline = plan_of(blade.r_tip + 40 mm) }
+  wedge = loft([hub_low, hub_high])
+  // Turned to the band sections, with a rail on each for sealing and mounting
+  sketch band_section on yz {
+    inner_band = rect(band_y1 - band_y0, band_t, center: [(band_y0 + band_y1) / 2, blade.r_hub - band_t / 2])
+    inner_rail = rect(5 mm, 12 mm, center: [y_out - 14.5 mm, blade.r_hub - band_t - 5 mm])
+    outer_band = rect(min(band_y1, -24 mm) - band_y0, band_t, center: [(band_y0 + min(band_y1, -24 mm)) / 2, blade.r_tip + band_t / 2])
+    outer_rail = rect(5.5 mm, 10 mm, center: [-36.25 mm, blade.r_tip + band_t + 4 mm])
+  }
+  bands = cut(band_section, axis: x, outside: true)
+  // The airfoil joins both bands
+  airfoil = sew([plot(k, from: 0, to: 6, count: 7, at: plot(w, from: 0, to: 27, count: 28, at: [px(k / 6, way(w) * way(w), half(way(w))), py(k / 6, way(w) * way(w), half(way(w))), blade.r_hub - 2.5 mm + (span + 4 mm) * k / 6]))])
+  // Cooling air enters the hollow vane through the outer band
+  let side_of = formula(w, is: 1 - 2 * (1 - abs(1 - floor(w / 9))))
+  let along = formula(w, is: min(1, max(0, (w - 9 * floor(w / 9) - 1) / 6)))
+  let frac = formula(w, is: (1 - side_of(w)) / 2 * along(w) + (1 + side_of(w)) / 2 * (1 - along(w)))
+  let room = formula(u, is: max(0.4 mm, half(sqrt(u)) - wall))
+  let ring_at = formula(v, r, ua, ub, is: plot(w, from: 0, to: 18, count: 19, at: [px(v, ua + (ub - ua) * frac(w), -side_of(w) * room(ua + (ub - ua) * frac(w))), py(v, ua + (ub - ua) * frac(w), -side_of(w) * room(ua + (ub - ua) * frac(w))), r]))
+  front_cavity = cut(sew: [plot(k, from: 0, to: 6, count: 7, at: ring_at(k / 6, blade.r_hub - 1.5 mm + (span + 16 mm) * k / 6, 0.05, 0.3))])
+  rear_cavity = cut(sew: [plot(k, from: 0, to: 6, count: 7, at: ring_at(k / 6, blade.r_hub - 1.5 mm + (span + 16 mm) * k / 6, 0.37, 0.64))])
+  // Showerhead rows cool the nose
+  frame nose = place(origin: [lx, y_in - 5 mm, blade.r_hub + span / 2], z: [0, -1, 0], x: [1, 0, 0])
+  sketch nose_plan on nose {
+    left_row = repeat(circle(d: film_d), at: row(from: [-1.4 mm, -span * 0.42], to: [-1.4 mm, span * 0.42], count: 11))
+    mid_row = repeat(circle(d: film_d), at: row(from: [0, -span * 0.38], to: [0, span * 0.38], count: 10))
+    right_row = repeat(circle(d: film_d), at: row(from: [1.4 mm, -span * 0.42], to: [1.4 mm, span * 0.42], count: 11))
+  }
+  nose_holes = cut(nose_plan, depth: 9 mm)
+  // Slots along the trailing edge let the spent air out
+  let ox = dx(0.5, 1) / dl(0.5, 1)
+  let oy = dy(0.5, 1) / dl(0.5, 1)
+  frame edge_exit = place(origin: [cx(0.5, 1) + 5 mm * ox, cy(0.5, 1) + 5 mm * oy, blade.r_hub + span / 2], z: [ox, oy, 0], x: [0, 0, 1])
+  sketch exit_plan on edge_exit {
+    slots = repeat(slot(from: [-0.9 mm, 0], to: [0.9 mm, 0], width: t_edge * 0.4), at: row(from: [-span * 0.4, 0], to: [span * 0.4, 0], count: 10))
+  }
+  exit_slots = cut(exit_plan, depth: 29 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

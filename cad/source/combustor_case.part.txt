@@ -1,0 +1,24 @@
+partdown 3
+part "Combustor case" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#9d9080"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Pressure vessel round the combustor
+  sketch case_section on yz {
+    shell = polygon([[-320.82 mm, 246.32 mm], [-311.82 mm, 249.32 mm], [-302.82 mm, 267.32 mm], [-286.82 mm, 388.47 mm], [-270.82 mm, 396.47 mm], [-150 mm, 396.47 mm], [-108 mm, 363.58 mm], [-98 mm, 360.58 mm], [-98 mm, 365.58 mm], [-108 mm, 368.58 mm], [-150 mm, 401.47 mm], [-270.82 mm, 401.47 mm], [-286.82 mm, 393.47 mm], [-302.82 mm, 272.32 mm], [-311.82 mm, 254.32 mm], [-320.82 mm, 251.32 mm]])
+    front_flange = polygon([[-320.82 mm, 247.32 mm], [-312.82 mm, 247.32 mm], [-312.82 mm, 273.32 mm], [-320.82 mm, 273.32 mm]])
+    rear_flange = polygon([[-98.2 mm, 359.58 mm], [-90.2 mm, 359.58 mm], [-90.2 mm, 381.58 mm], [-98.2 mm, 381.58 mm]])
+    nozzle_belt = polygon([[-278.82 mm, 399.47 mm], [-238.82 mm, 399.47 mm], [-238.82 mm, 407.47 mm], [-278.82 mm, 407.47 mm]])
+    rib_1 = polygon([[-172 mm, 399.47 mm], [-167 mm, 399.47 mm], [-167 mm, 410.47 mm], [-172 mm, 410.47 mm]])
+  }
+  case = revolve(case_section, axis: x)
+  // Openings for the fuel nozzle stems
+  sketch stem_plan on xy(401.47 mm) { round = circle(d: 11 mm, center: [0, -258.82 mm]) }
+  stem_hole = cut(stem_plan, depth: 30 mm, both: true)
+  stem_holes = spin(stem_hole, count: 20, about: y)
+  // Rear flange bolts
+  sketch bolts_plan on xz(98.2 mm) { heads = spin(ngon(6, across: 8 mm, center: [373.58 mm, 0]), count: 72) }
+  bolts = extrude(bolts_plan, 5 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

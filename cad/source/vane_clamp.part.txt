@@ -1,0 +1,17 @@
+partdown 3
+part "Vane clamp ring" {
+  use blade = part("blade.part")
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#8c8478"
+  made by forge then turn then drill
+  or made by waterjet then turn then drill
+  // Holds the vane rails against the case
+  sketch section on yz { ring = rect(5.7 mm, 14.8 mm, center: [-42.15 mm, blade.r_tip + 14.9 mm]) }
+  ring = revolve(section, axis: x)
+  sketch spacer_section on yz { spacer = rect(7 mm, 8.8 mm, center: [-36.5 mm, blade.r_tip + 17.9 mm]) }
+  spacer = revolve(spacer_section, axis: x)
+  frame face = place(origin: [0, -45 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch hole_plan on face { holes = spin(circle(d: 6.4 mm, center: [blade.r_tip + 17.5 mm, 0]), count: 36) }
+  holes = cut(hole_plan)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

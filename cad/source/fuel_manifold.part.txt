@@ -1,0 +1,18 @@
+partdown 3
+part "Fuel manifold" {
+  material "304 stainless"
+  color "#cfd2d2"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // Ring main that feeds all the nozzles
+  sketch manifold_section on yz {
+    ring = circle(d: 14 mm, center: [-258.82 mm, 440.47 mm])
+  }
+  manifold = revolve(manifold_section, axis: x)
+  // A short drop to each nozzle
+  drop = tube(along: [[0, -258.82 mm, 440.47 mm], [0, -258.82 mm, 423.77 mm]], d: 9 mm)
+  drops = spin(drop, count: 20, about: y)
+  // Supply line from the fuel pump
+  supply = tube(along: [[-246.3 mm, -258.82 mm, -365.16 mm], [-267.41 mm, -278.82 mm, -396.46 mm], [-168.49 mm, -331.22 mm, -249.8 mm], [-185.42 mm, -490.02 mm, -274.9 mm], [-226.95 mm, -584.06 mm, -336.46 mm], [-226.95 mm, -778.92 mm, -336.46 mm]], d: 15 mm, bend: 14 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

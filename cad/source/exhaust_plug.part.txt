@@ -1,0 +1,13 @@
+partdown 3
+part "Exhaust cone" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#8d8172"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Fills the space behind the hub, so the jet closes smoothly
+  sketch cone_section on yz {
+    shell = path([584.92 mm, 397.92 mm], spline([[684.92 mm, 370.06 mm], [804.92 mm, 246.71 mm], [924.92 mm, 79.58 mm], [954.92 mm, 0]]), line([948.92 mm, 0]), spline([[918.92 mm, 75.58 mm], [801.92 mm, 242.71 mm], [684.92 mm, 366.06 mm], [584.92 mm, 393.92 mm]]))
+  }
+  cone = revolve(cone_section, axis: x)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

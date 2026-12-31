@@ -1,0 +1,10 @@
+partdown 3
+part "Core wiring" {
+  material "7075-T6"
+  color "#b5533a"
+  made by machine then coat
+  or made by layup, material "Carbon fiber epoxy" (density: 1600 kg/m3, modulus: 70 GPa, yield: 600 MPa)
+  // Screened wiring in a heat-proof sleeve
+  run = tube(along: [[253.16 mm, -778.92 mm, -301.71 mm], [253.16 mm, -584.06 mm, -301.71 mm], [205.43 mm, -490.02 mm, -244.82 mm], [185.97 mm, -331.22 mm, -221.63 mm], [299.84 mm, -290.82 mm, -357.33 mm], [297.27 mm, -100 mm, -354.27 mm], [274.92 mm, 50 mm, -327.64 mm], [394.68 mm, 452.12 mm, -470.37 mm]], d: 18 mm, bend: 20 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

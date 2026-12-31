@@ -1,0 +1,40 @@
+partdown 3
+part "Turbine case" {
+  use blade = part("blade.part")
+  use shroud = part("shroud.part")
+  use vane = part("vane.part")
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#a49a8a"
+  made by forge then machine then drill
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+
+  param shell_t = 5 mm in 2.5..10 mm "Case wall"
+  param case_bolts: count = 72 in 30..100 "Flange holes"
+  param clamp_bolts: count = 36 in 18..60 "Clamp bolts"
+  let foot_r = shroud.r_in + shroud.body_t + 5.25 mm
+  let r_case = blade.r_tip + 23 mm
+  let y0 = -90 mm
+  let y1 = 45 mm
+  // Shell with a bolting flange at each end, and hangers inside
+  sketch section on yz {
+    shell = rect(y1 - y0, shell_t, center: [(y0 + y1) / 2, r_case + shell_t / 2])
+    front_flange = rect(8 mm, 22 mm, center: [y0 + 4 mm, r_case + 11 mm])
+    rear_flange = rect(8 mm, 22 mm, center: [y1 - 4 mm, r_case + 11 mm])
+    front_hanger = polygon([[-33 mm, r_case + 1 mm], [-33 mm, foot_r - 3.6 mm], [-17.3 mm, foot_r - 3.6 mm], [-17.3 mm, foot_r - 0.3 mm], [-22.5 mm, foot_r - 0.3 mm], [-22.5 mm, r_case + 1 mm]])
+    rear_hanger = polygon([[27.5 mm, r_case + 1 mm], [27.5 mm, foot_r - 3.6 mm], [17.3 mm, foot_r - 3.6 mm], [17.3 mm, foot_r - 0.3 mm], [22.5 mm, foot_r - 0.3 mm], [22.5 mm, r_case + 1 mm]])
+    front_rib = rect(4 mm, 7 mm, center: [-62 mm, r_case + 7 mm])
+    middle_rib = rect(4 mm, 7 mm, center: [-6 mm, r_case + 7 mm])
+  }
+  shell = revolve(section, axis: x)
+  frame front_face = place(origin: [0, y0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch flange_plan on front_face { holes = spin(circle(d: 8.5 mm, center: [r_case + 14 mm, 0]), count: case_bolts) }
+  flange_holes = cut(flange_plan)
+  // Tapped holes for the ring that clamps the vanes
+  frame hanger_face = place(origin: [0, -33 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch tap_plan on hanger_face { taps = spin(circle(d: 6.2 mm, center: [blade.r_tip + 17.5 mm, 0]), count: clamp_bolts) }
+  taps = cut(tap_plan, depth: 9 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame vane_seats = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: vane.vanes, about: y)
+  frame shroud_seats = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: shroud.shrouds, about: y)
+  frame clamp_seats = spin(place(origin: [blade.r_tip + 17.5 mm, -45 mm, 0], z: [0, -1, 0], x: [1, 0, 0]), count: clamp_bolts, about: y)
+}

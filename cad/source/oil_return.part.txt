@@ -1,0 +1,10 @@
+partdown 3
+part "Oil return pipe" {
+  material "304 stainless"
+  color "#c3c7c9"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // Hot oil back to the tank
+  run = tube(along: [[-182.44 mm, -778.92 mm, -358.05 mm], [-182.44 mm, -584.06 mm, -358.05 mm], [-148.72 mm, -490.02 mm, -291.88 mm], [-134.98 mm, -331.22 mm, -264.91 mm], [-215.4 mm, -290.82 mm, -422.75 mm], [-213.59 mm, -100 mm, -419.19 mm], [-197.81 mm, 50 mm, -388.22 mm], [-282.39 mm, 452.12 mm, -554.22 mm], [-277.77 mm, 564.12 mm, -545.15 mm]], d: 22 mm, bend: 24 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

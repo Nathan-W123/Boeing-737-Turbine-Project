@@ -1,0 +1,22 @@
+partdown 3
+part "Accessory gearbox" {
+  material "A356-T6"
+  color "#b9bfba"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  // Curved box that hugs the fan case
+  sketch box_plan on xz(1505.89 mm) {
+    box = path([-548.69 mm, -609.38 mm], line([-604.89 mm, -671.8 mm]), arc([-766.64 mm, 479.05 mm], through: [-895.2 mm, -125.81 mm]), line([-695.4 mm, 434.53 mm]), arc([-548.69 mm, -609.38 mm], through: [-812.02 mm, -114.12 mm]))
+  }
+  box = extrude(box_plan, 120 mm)
+  edges_soft = fillet(edges(box.start, box.sides) + edges(box.end, box.sides), 6 mm)
+  sketch rim_plan on xz(1557.89 mm) {
+    rim = path([-531.9 mm, -622.77 mm], line([-592.3 mm, -693.49 mm]), arc([-760.5 mm, 503.37 mm], through: [-903.12 mm, -126.93 mm]), line([-682.95 mm, 452.04 mm]), arc([-531.9 mm, -622.77 mm], through: [-811.03 mm, -113.98 mm]))
+  }
+  rim = extrude(rim_plan, 16 mm)
+  sketch transfer_plan on xz(1515.89 mm) {
+    foot = path([57.2 mm, -818 mm], line([63.76 mm, -911.77 mm]), arc([-623.35 mm, -668.46 mm], through: [-305.1 mm, -861.57 mm]), line([-559.24 mm, -599.71 mm]), arc([57.2 mm, -818 mm], through: [-273.72 mm, -772.97 mm]))
+  }
+  transfer = extrude(transfer_plan, 60 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Drain pipe" {
+  material "304 stainless"
+  color "#b9bec1"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // Carries leaked fuel and oil away
+  run = tube(along: [[61.61 mm, -778.92 mm, -389 mm], [61.61 mm, -584.06 mm, -389 mm], [49.99 mm, -490.02 mm, -315.65 mm], [45.26 mm, -331.22 mm, -285.76 mm], [72.97 mm, -290.82 mm, -460.72 mm], [72.35 mm, -100 mm, -456.77 mm], [66.91 mm, 50 mm, -422.44 mm], [96.05 mm, 452.12 mm, -606.46 mm], [94.75 mm, 544.12 mm, -598.2 mm]], d: 14 mm, bend: 18 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

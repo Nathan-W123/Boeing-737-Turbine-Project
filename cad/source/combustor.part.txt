@@ -1,0 +1,27 @@
+partdown 3
+part "Combustor liner" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#a88b6a"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Ring-shaped flame chamber
+  sketch liner_section on yz {
+    outer_wall = polygon([[-245.21 mm, 364.49 mm], [-221.21 mm, 371.47 mm], [-157.84 mm, 372.47 mm], [-120.48 mm, 367.47 mm], [-70.48 mm, 337.58 mm], [-70.48 mm, 340.08 mm], [-120.48 mm, 369.97 mm], [-157.84 mm, 374.97 mm], [-221.21 mm, 373.97 mm], [-245.21 mm, 366.99 mm]])
+    inner_wall = polygon([[-245.21 mm, 280.71 mm], [-221.21 mm, 273.74 mm], [-157.84 mm, 272.74 mm], [-120.48 mm, 278.67 mm], [-70.48 mm, 283.61 mm], [-70.48 mm, 286.11 mm], [-120.48 mm, 281.17 mm], [-157.84 mm, 275.24 mm], [-221.21 mm, 276.24 mm], [-245.21 mm, 283.21 mm]])
+    dome = polygon([[-247.21 mm, 279.72 mm], [-242.71 mm, 279.72 mm], [-242.71 mm, 367.48 mm], [-247.21 mm, 367.48 mm]])
+    outer_cowl = polygon([[-247.21 mm, 361.49 mm], [-243.21 mm, 365.48 mm], [-265.21 mm, 350.03 mm], [-267.21 mm, 347.53 mm]])
+    inner_cowl = polygon([[-247.21 mm, 283.71 mm], [-243.21 mm, 279.72 mm], [-265.21 mm, 295.17 mm], [-267.21 mm, 297.67 mm]])
+    lip_0 = polygon([[-207.21 mm, 373.47 mm], [-204.21 mm, 373.47 mm], [-204.21 mm, 379.47 mm], [-207.21 mm, 379.47 mm]])
+    lip_1 = polygon([[-179.21 mm, 373.47 mm], [-176.21 mm, 373.47 mm], [-176.21 mm, 379.47 mm], [-179.21 mm, 379.47 mm]])
+  }
+  liner = revolve(liner_section, axis: x)
+  // One port for each fuel nozzle
+  sketch port_plan on xz(245.21 mm) { rounds = spin(circle(d: 38 mm, center: [0, 322.6 mm]), count: 20) }
+  ports = cut(port_plan, depth: 12 mm, both: true)
+  // Dilution holes trim the hot streaks
+  frame above = place(origin: [0, 0, 322.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch hole_plan on above { rounds = repeat(circle(d: 12 mm), at: [[0, -191.21 mm], [22 mm, -159.21 mm]]) }
+  dilution = cut(hole_plan, depth: 63.87 mm)
+  more_dilution = spin(dilution, count: 20, about: y)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

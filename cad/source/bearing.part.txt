@@ -1,0 +1,24 @@
+partdown 3
+part "Main bearing" {
+  material "M50 bearing steel" (density: 7800 kg/m3, modulus: 200 GPa, yield: 2000 MPa)
+  color "#d8dcde"
+  bought
+  designation "Main shaft bearing, {2 * r_in:mm} mm bore"
+  param y = 0 mm in -2000..1000 mm "Place along the engine"
+  param r_in = 60 mm in 20..150 mm "Bore radius"
+  param r_out = 90 mm in 40..200 mm "Outer radius"
+  param w = 26 mm in 10..60 mm "Width"
+  let size = (r_out - r_in) * 0.56
+  let mid = (r_in + r_out) / 2
+  // Two rings and a cage, with the balls between them
+  sketch ring_plan on yz {
+    inner = rect(w, (r_out - r_in) * 0.27, center: [y, r_in + (r_out - r_in) * 0.135])
+    outer = rect(w, (r_out - r_in) * 0.27, center: [y, r_out - (r_out - r_in) * 0.135])
+    cage = rect(w * 0.7, 2 mm, center: [y, mid])
+  }
+  rings = revolve(ring_plan, axis: x)
+  sketch ball_plan on yz { half = path([y - size / 2, mid], arc([y + size / 2, mid], through: [y, mid + size / 2])) }
+  ball_1 = revolve(ball_plan, axis: x, at: mid)
+  balls = spin(ball_1, count: 18, about: y)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

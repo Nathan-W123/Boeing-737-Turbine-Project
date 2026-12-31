@@ -1,0 +1,10 @@
+partdown 3
+part "Case cooling duct" {
+  material "304 stainless"
+  color "#b7b3a8"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // Fan air for the turbine case tubes
+  run = tube(along: [[353.21 mm, -778.92 mm, -203.92 mm], [353.21 mm, -584.06 mm, -203.92 mm], [288.89 mm, -490.02 mm, -166.79 mm], [262.68 mm, -331.22 mm, -151.66 mm], [416.09 mm, -290.82 mm, -240.23 mm], [412.63 mm, -100 mm, -238.23 mm], [382.53 mm, 50 mm, -220.85 mm], [535.85 mm, 432.12 mm, -309.38 mm]], d: 36 mm, bend: 36 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Case cooling tubes" {
+  material "304 stainless"
+  color "#c9cbc9"
+  made by form then bend then weld
+  or made by print(process: "DMLS")
+  // Cool air shrinks the case, to keep the tip gaps small
+  sketch tubes_section on yz {
+    tube_0 = circle(d: 8 mm, center: [158.81 mm, 438.16 mm])
+    tube_1 = circle(d: 8 mm, center: [188.81 mm, 450.31 mm])
+    tube_2 = circle(d: 8 mm, center: [247.77 mm, 474.19 mm])
+    tube_3 = circle(d: 8 mm, center: [277.77 mm, 486.57 mm])
+    tube_4 = circle(d: 8 mm, center: [326.27 mm, 510.7 mm])
+    tube_5 = circle(d: 8 mm, center: [356.27 mm, 525.93 mm])
+  }
+  tubes = revolve(tubes_section, axis: x)
+  // Feed pipe 1
+  feed_1 = tube(along: [[248.39 mm, 150.81 mm, 363.08 mm], [302.43 mm, 364.27 mm, 442.06 mm]], d: 20 mm)
+  // Feed pipe 2
+  feed_2 = tube(along: [[355.67 mm, 150.81 mm, -258.89 mm], [433.04 mm, 364.27 mm, -315.21 mm]], d: 20 mm)
+  // Feed pipe 3
+  feed_3 = tube(along: [[-302.56 mm, 150.81 mm, -319.35 mm], [-368.38 mm, 364.27 mm, -388.82 mm]], d: 20 mm)
+  // Feed pipe 4
+  feed_4 = tube(along: [[-339.95 mm, 150.81 mm, 279.21 mm], [-413.9 mm, 364.27 mm, 339.95 mm]], d: 20 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Low-pressure turbine case" {
+  material "Inconel 718" (density: 8190 kg/m3, modulus: 180 GPa, yield: 960 MPa)
+  color "#a3957f"
+  made by forge then machine then grind
+  or made by cast then machine, material "Inconel 718 casting" (density: 8190 kg/m3, modulus: 180 GPa, yield: 750 MPa)
+  // Flared case round the four stages
+  sketch case_section on yz {
+    shell = polygon([[45.4 mm, 369.7 mm], [53.5 mm, 369.7 mm], [190.45 mm, 424.97 mm], [275.26 mm, 459.32 mm], [352.78 mm, 497.89 mm], [432.44 mm, 544.5 mm], [452.12 mm, 556.02 mm], [452.12 mm, 561.02 mm], [432.44 mm, 549.5 mm], [352.78 mm, 502.89 mm], [275.26 mm, 464.32 mm], [190.45 mm, 429.97 mm], [53.5 mm, 374.7 mm], [45.4 mm, 374.7 mm]])
+    front_flange = polygon([[45.3 mm, 359.58 mm], [53.3 mm, 359.58 mm], [53.3 mm, 381.58 mm], [45.3 mm, 381.58 mm]])
+    rear_flange = polygon([[444.12 mm, 556.02 mm], [452.12 mm, 556.02 mm], [452.12 mm, 582.02 mm], [444.12 mm, 582.02 mm]])
+    rib_0 = polygon([[212.09 mm, 436.73 mm], [217.09 mm, 436.73 mm], [217.09 mm, 449.73 mm], [212.09 mm, 449.73 mm]])
+    rib_1 = polygon([[292.75 mm, 471.02 mm], [297.75 mm, 471.02 mm], [297.75 mm, 484.02 mm], [292.75 mm, 484.02 mm]])
+    rib_2 = polygon([[369.29 mm, 510.55 mm], [374.29 mm, 510.55 mm], [374.29 mm, 523.55 mm], [369.29 mm, 523.55 mm]])
+  }
+  case = revolve(case_section, axis: x)
+  // Rear flange bolts
+  sketch rear_bolts_plan on xz(-444.12 mm) { heads = spin(ngon(6, across: 8 mm, center: [574.02 mm, 0]), count: 72) }
+  rear_bolts = extrude(rear_bolts_plan, 5 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

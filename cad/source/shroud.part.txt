@@ -1,0 +1,23 @@
+partdown 3
+part "Shroud segment" {
+  use blade = part("blade.part")
+  material "Rene N5 single crystal" (density: 8640 kg/m3, modulus: 125 GPa, yield: 850 MPa)
+  color "#b79a72"
+  made by cast then grind then coat as "Investment casting, abradable coat"
+  or made by layup, material "SiC/SiC composite" (density: 2800 kg/m3, modulus: 250 GPa, yield: 150 MPa), warning "Weaker, so the hooks must be redesigned"
+
+  param shrouds: count = 40 in 20..60 "Number of segments"
+  param tip_gap = 0.6 mm in 0.2..1.5 mm "Tip clearance"
+  param body_t = 5.5 mm in 3..9 mm "Segment thickness"
+  let r_in = blade.r_tip + tip_gap
+  // Seals the blade tips, and hangs from the case by two hooks
+  sketch section on yz {
+    body = rect(42 mm, body_t, center: [0, r_in + body_t / 2])
+    front_leg = rect(4 mm, 9.5 mm, center: [-13 mm, r_in + body_t + 4 mm])
+    front_foot = rect(8.5 mm, 3.5 mm, center: [-15.25 mm, r_in + body_t + 7 mm])
+    rear_leg = rect(4 mm, 9.5 mm, center: [13 mm, r_in + body_t + 4 mm])
+    rear_foot = rect(8.5 mm, 3.5 mm, center: [15.25 mm, r_in + body_t + 7 mm])
+  }
+  segment = revolve(section, axis: x, angle: 360 deg / shrouds - 0.08 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>737-class turbofan engine</title>
+<meta name="description" content="Turn, cut open and throttle up a full 3D model of a 737-class jet engine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2324323b'/%3E%3Cpath d='M16 16L16 3a13 13 0 0 1 9 4zM16 16l11.300 6.500a13 13 0 0 1-8.100 6zM16 16L4.700 22.500a13 13 0 0 1-1.200-10z' fill='%23ff8a3c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:B612;src:url(b612-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:B612;src:url(b612-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#eef3f5;--soft:#b9c8d0;--line:#8ba0ac66;--fire:#ff8a3c;--steel:#24323b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#33444e;color:var(--ink);font:400 15px/1.45 B612,Verdana,sans-serif}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}
+header,.power,.show,.note{text-shadow:0 0 5px #24323b,0 0 11px #24323b}
+header{position:fixed;left:28px;top:24px;max-width:30em;pointer-events:none}
+h1{font-size:23px;line-height:1.2;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--soft)}
+.show{position:fixed;left:28px;bottom:26px;display:flex;gap:22px;align-items:center}
+.show button{all:unset;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px}
+.show button::before{content:"";width:30px;height:16px;border-radius:9px;background:radial-gradient(circle at 8px 50%,var(--soft) 5px,#0000 5.6px),#13202899;box-shadow:inset 0 0 0 1px var(--line)}
+.show button[aria-pressed=true]::before{background:radial-gradient(circle at 22px 50%,var(--steel) 5px,#0000 5.6px),var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--fire);outline-offset:5px;border-radius:4px}
+.power{position:fixed;right:30px;bottom:26px;display:grid;grid-template-columns:auto 76px;gap:0 26px;align-items:end}
+dl{margin:0 0 4px;text-align:right}dt{color:var(--soft);font-size:13px}dd{margin:0 0 14px;font-size:21px;line-height:1.25}dl div:last-child dd{margin-bottom:0}dd small{font-size:13px;color:var(--soft)}
+.quad{position:relative;height:300px;width:76px}
+.quad input{-webkit-appearance:none;appearance:none;position:absolute;left:0;top:0;width:300px;height:44px;margin:0;transform-origin:0 0;transform:translateY(300px) rotate(-90deg);background:none;cursor:pointer}
+.quad input::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--fire) calc(var(--v)*100%),#132028b3 0);box-shadow:0 0 0 1px var(--line)}
+.quad input::-moz-range-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--fire) calc(var(--v)*100%),#132028b3 0);box-shadow:0 0 0 1px var(--line)}
+.quad input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:44px;margin-top:-18px;border-radius:7px;background:linear-gradient(90deg,#c9d3d8,#fff 45%,#aab7be);box-shadow:0 2px 9px #0a1216aa}
+.quad input::-moz-range-thumb{width:22px;height:44px;border:0;border-radius:7px;background:linear-gradient(90deg,#c9d3d8,#fff 45%,#aab7be);box-shadow:0 2px 9px #0a1216aa}
+.quad i{position:absolute;left:50px;font-style:normal;font-size:12px;color:var(--soft);transform:translateY(50%);white-space:nowrap}
+.note{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);margin:0;font-size:12px;color:var(--soft);text-align:center;white-space:nowrap;pointer-events:none}.note a{color:var(--ink);pointer-events:auto}
+#names{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .25s}
+.name{position:absolute;left:0;top:0;width:0}.name::before{content:"";position:absolute;left:0;bottom:0;height:var(--h);width:1px;background:var(--ink);opacity:.75}
+.name span{position:absolute;bottom:var(--h);left:0;transform:translateX(-50%);padding:2px 7px;background:#1b272ed9;border-radius:3px;font-size:13px;white-space:nowrap}
+#load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(280px,70vw);text-align:center;color:var(--soft)}#load div{height:3px;margin-top:12px;background:#13202899}#bar{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
+.ready #load{display:none}.clip header,.clip .show,.clip .note{display:none}.clip #names{transition:none}
+@media (max-width:1200px){.note{left:28px;right:auto;bottom:84px;transform:none;text-align:left;white-space:normal;max-width:19em}}
+@media (max-width:640px){.name span{font-size:11px;padding:1px 5px}header{left:18px;top:16px;right:18px}h1{font-size:19px}.show{left:18px;bottom:calc(10px + env(safe-area-inset-bottom));gap:16px;font-size:14px}.note{display:none}
+.power{left:18px;right:18px;bottom:calc(66px + env(safe-area-inset-bottom));grid-template-columns:1fr;gap:6px}dl{display:flex;justify-content:space-between;text-align:left}dl div dd,dl div:last-child dd{margin:0;font-size:16px}dt{font-size:12px}
+.quad{width:100%;height:62px}.quad input{width:100%;transform:none;height:44px}.quad i{left:auto;top:44px;bottom:auto!important;transform:translateX(-50%)}.quad i:nth-of-type(1){left:0;transform:none}.quad i:nth-of-type(2){left:18%}.quad i:nth-of-type(3){right:0;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D model of a jet engine. Drag to turn it, scroll or pinch to zoom."></canvas>
+<div id="names" aria-hidden="true"></div>
+<header><h1>737-class turbofan engine</h1><p>Drag to turn it. Pull the lever to change power.</p></header>
+<div class="show"><button id="cut" type="button">Cut open</button><button id="air" type="button">Airflow</button><button id="label" type="button">Names</button></div>
+<p class="note">An animation of the CAD model, 800 times slower than real. <a href="https://github.com/Nathan-W123/Boeing-737-Turbine-Project">See the code and results</a></p>
+<section class="power" aria-label="Engine power">
+<dl><div><dt>Thrust, roughly</dt><dd><span id="thrust">0</span> <small>lbf</small></dd></div><div><dt>Fan shaft</dt><dd><span id="fan">0</span> <small>rpm</small></dd></div><div><dt>Core shaft</dt><dd><span id="core">0</span> <small>rpm</small></dd></div></dl>
+<div class="quad"><input id="lever" type="range" min="0" max="100" value="100" step="1" aria-label="Power lever"><i style="bottom:11px">Off</i><i style="bottom:52px">Idle</i><i style="bottom:289px">Take-off</i></div>
+</section>
+<div id="load" role="status">Loading the engine<div><span id="bar"></span></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
